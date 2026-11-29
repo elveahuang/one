@@ -67,6 +67,8 @@ public class AiChatApiImpl implements AiChatApi {
 
     private final AiMcpApi aiMcpApi;
 
+    private final AiSessionApi aiSessionApi;
+
     private final SessionService sessionService;
 
     private final WebQuestionService webQuestionService;
@@ -234,6 +236,10 @@ public class AiChatApiImpl implements AiChatApi {
 
     /**
      * 获取模型对话的ChatClient
+     * <p>
+     * advisor 链与 {@link #getDefaultChatClient} 保持一致：漏挂 base advisors 会导致
+     * 会话消息完全不落库（流式出字正常但 message-list 查不到记录），漏挂提问工具会让
+     * 前端提问卡在 CHAT 模式下失效。
      */
     private ChatClient getChatClientByModel(SimpleChatRequest request) {
         AiModelVo modelVo = this.aiModelApi.getAiModel(GetRequest.of(request.getModelId(), request.getModelCode()));
@@ -246,7 +252,25 @@ public class AiChatApiImpl implements AiChatApi {
             .baseUrl(modelVo.getBaseUrl())
             .apiKey(modelVo.getApiKey())
             .build());
-        return ChatClient.builder(model).build();
+
+        ChatClient.Builder builder = ChatClient.builder(model);
+        if (CollectionUtils.isNotEmpty(request.getToolNames())) {
+            this.applyQuestionTool(builder, request);
+            this.aiManager.applyTools(builder, request.getToolNames());
+        }
+        if (request.getWithAgentEnabled()) {
+            this.aiManager.applyAgentTool(builder);
+        }
+        if (request.getWithSession()) {
+            this.aiManager.applyBaseAdvisors(builder);
+        }
+        if (request.getWithMemory()) {
+            this.aiManager.applyMemoryAdvisor(builder, builder.clone());
+        }
+        if (request.getWithRag()) {
+            this.aiManager.applyRagAdvisors(builder);
+        }
+        return builder.build();
     }
 
     /**

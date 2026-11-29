@@ -52,4 +52,13 @@ public class AiSessionEventSaveRequest implements Serializable {
      */
     @Schema(title = "数据")
     private String payload;
+
+    /**
+     * 是否强制新建会话
+     * <p>
+     * true：忽略「复用最近会话」逻辑，始终创建新会话（前端点击「新建对话」时使用）。
+     * false / null：sessionId 为空时复用最近会话，并保证当日有开场白事件。
+     */
+    @Schema(title = "是否强制新建会话")
+    private Boolean newSession;
 }

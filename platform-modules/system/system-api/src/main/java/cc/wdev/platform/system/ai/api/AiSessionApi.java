@@ -1,5 +1,6 @@
 package cc.wdev.platform.system.ai.api;
 
+import cc.wdev.platform.system.ai.domain.request.AiSessionEventMetadataSaveRequest;
 import cc.wdev.platform.system.ai.domain.request.AiSessionEventRequest;
 import cc.wdev.platform.system.ai.domain.request.AiSessionEventSaveRequest;
 import cc.wdev.platform.system.ai.domain.vo.AiSessionEventVo;
@@ -21,13 +22,18 @@ public interface AiSessionApi {
     Page<AiSessionEventVo> findCurrent(AiSessionEventRequest request);
 
     /**
-     * 确保会话存在并在当日无消息时写入开场白事件
+     * 确保当前会话存在并在当日无消息时写入开场白事件
      */
-    String resolveGreetingEvent(AiSessionEventSaveRequest request);
+    String resolveGreetingEvent(AiSessionEventRequest request);
 
     /**
-     * 更新事件 metadata（如开场白/交互卡片的 uiState）
+     * 写入开场白
      */
-    boolean updateEventMetadata(Long tenantId, Long userId, String sessionId, String eventId, String metadataJson);
+    String saveGreetingEvent(AiSessionEventSaveRequest request);
+
+    /**
+     * 更新事件元数据
+     */
+    boolean updateEventMetadata(AiSessionEventMetadataSaveRequest request);
 
 }

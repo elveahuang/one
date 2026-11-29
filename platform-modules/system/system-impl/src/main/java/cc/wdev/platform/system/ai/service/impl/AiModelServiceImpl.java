@@ -1,5 +1,6 @@
 package cc.wdev.platform.system.ai.service.impl;
 
+import cc.wdev.platform.commons.ai.enums.AiModelType;
 import cc.wdev.platform.commons.ai.utils.AiSecretUtils;
 import cc.wdev.platform.commons.core.cache.CacheKeyGenerator;
 import cc.wdev.platform.commons.core.cache.SimpleTenantCacheKeyGenerator;
@@ -111,10 +112,13 @@ public class AiModelServiceImpl
      */
     @Override
     public List<AiModelSimpleVo> getAiModels() {
+        // 只返回可对话的文本模型：/chat/models 是给对话页选模型用的，
+        // 混入 EMBEDDING/RERANK 等模型会让用户选到无法对话的模型（后端不校验类型）
         List<AiModelEntity> entities = this.lambdaQueryWrapper()
             .select(AiModelEntity::getId, AiModelEntity::getCode, AiModelEntity::getTitle, AiModelEntity::getServiceProvider, AiModelEntity::getModelProvider, AiModelEntity::getModelName, AiModelEntity::getModelType)
             .eq(AiModelEntity::getActive, ActiveTypeEnum.ENABLED.getValue())
             .eq(AiModelEntity::getStatus, StatusTypeEnum.ON.getValue())
+            .eq(AiModelEntity::getModelType, AiModelType.TEXT.getValue())
             .list();
 
         return entities.stream().map(e -> AiModelSimpleVo.builder()

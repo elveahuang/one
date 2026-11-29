@@ -17,8 +17,7 @@ CREATE EXTENSION IF NOT EXISTS postgis;
 
 DROP TABLE IF EXISTS sys_biz_type;
 
-CREATE TABLE sys_biz_type
-(
+CREATE TABLE sys_biz_type (
     id             BIGSERIAL     NOT NULL PRIMARY KEY,
     biz_group_type VARCHAR(150)  NOT NULL DEFAULT '',
     biz_scope_type VARCHAR(150)  NOT NULL DEFAULT '',
@@ -75,8 +74,7 @@ COMMENT ON COLUMN sys_biz_type.deleted_at IS '删除时间';
 
 DROP TABLE IF EXISTS sys_identity;
 
-CREATE TABLE sys_identity
-(
+CREATE TABLE sys_identity (
     id         BIGSERIAL    NOT NULL PRIMARY KEY,
     uid        VARCHAR(150) NOT NULL DEFAULT '',
     status     SMALLINT     NOT NULL DEFAULT 1,
@@ -114,8 +112,7 @@ COMMENT ON COLUMN sys_identity.deleted_at IS '删除时间';
 
 DROP TABLE IF EXISTS sys_tenant;
 
-CREATE TABLE sys_tenant
-(
+CREATE TABLE sys_tenant (
     id                     BIGSERIAL    NOT NULL PRIMARY KEY,
     code                   VARCHAR(150) NOT NULL DEFAULT '',
     title                  VARCHAR(255) NOT NULL DEFAULT '',
@@ -181,8 +178,7 @@ COMMENT ON COLUMN sys_tenant.deleted_at IS '删除时间';
 
 DROP TABLE IF EXISTS sys_authority;
 
-CREATE TABLE sys_authority
-(
+CREATE TABLE sys_authority (
     id                   BIGSERIAL    NOT NULL PRIMARY KEY,
     parent_id            BIGINT       NOT NULL DEFAULT 0,
     code                 VARCHAR(100) NOT NULL DEFAULT '',
@@ -242,8 +238,7 @@ COMMENT ON COLUMN sys_authority.deleted_at IS '删除时间';
 
 DROP TABLE IF EXISTS sys_package;
 
-CREATE TABLE sys_package
-(
+CREATE TABLE sys_package (
     id          BIGSERIAL     NOT NULL PRIMARY KEY,
     biz_type    VARCHAR(100)  NOT NULL DEFAULT '',
     code        VARCHAR(150)  NOT NULL DEFAULT '',
@@ -299,8 +294,7 @@ COMMENT ON COLUMN sys_package.deleted_at IS '删除时间';
 
 DROP TABLE IF EXISTS sys_package_item;
 
-CREATE TABLE sys_package_item
-(
+CREATE TABLE sys_package_item (
     id                    BIGSERIAL      NOT NULL PRIMARY KEY,
     biz_type              VARCHAR(100)   NOT NULL DEFAULT '',
     package_id            BIGINT         NOT NULL DEFAULT 0,
@@ -359,8 +353,7 @@ COMMENT ON COLUMN sys_package_item.deleted_at IS '删除时间';
 
 DROP TABLE IF EXISTS sys_entity_authority;
 
-CREATE TABLE sys_entity_authority
-(
+CREATE TABLE sys_entity_authority (
     id           BIGSERIAL    NOT NULL PRIMARY KEY,
     tenant_id    BIGINT       NOT NULL DEFAULT 0,
     biz_type     VARCHAR(100) NOT NULL DEFAULT '',
@@ -393,8 +386,7 @@ COMMENT ON COLUMN sys_entity_authority.created_at IS '创建时间';
 
 DROP TABLE IF EXISTS sys_entity_package;
 
-CREATE TABLE sys_entity_package
-(
+CREATE TABLE sys_entity_package (
     id                BIGSERIAL    NOT NULL PRIMARY KEY,
     tenant_id         BIGINT       NOT NULL DEFAULT 0,
     biz_type          VARCHAR(100) NOT NULL DEFAULT '',
@@ -445,8 +437,7 @@ COMMENT ON COLUMN sys_entity_package.deleted_at IS '删除时间';
 
 DROP TABLE IF EXISTS sys_package_log;
 
-CREATE TABLE sys_package_log
-(
+CREATE TABLE sys_package_log (
     id          BIGSERIAL    NOT NULL PRIMARY KEY,
     tenant_id   BIGINT       NOT NULL DEFAULT 0,
     biz_type    VARCHAR(100) NOT NULL DEFAULT '',
@@ -495,8 +486,7 @@ COMMENT ON COLUMN sys_package_log.deleted_at IS '删除时间';
 
 DROP TABLE IF EXISTS sys_entity_open_id;
 
-CREATE TABLE sys_entity_open_id
-(
+CREATE TABLE sys_entity_open_id (
     id         BIGSERIAL    NOT NULL PRIMARY KEY,
     tenant_id  BIGINT       NOT NULL DEFAULT 0,
     biz_type   VARCHAR(100) NOT NULL DEFAULT '',
@@ -551,8 +541,7 @@ COMMENT ON COLUMN sys_entity_open_id.deleted_at IS '删除时间';
 
 DROP TABLE IF EXISTS sys_role;
 
-CREATE TABLE sys_role
-(
+CREATE TABLE sys_role (
     id              BIGSERIAL    NOT NULL PRIMARY KEY,
     tenant_id       BIGINT       NOT NULL DEFAULT 0,
     biz_type        VARCHAR(100) NOT NULL DEFAULT '',
@@ -606,8 +595,7 @@ COMMENT ON COLUMN sys_role.deleted_at IS '删除时间';
 
 DROP TABLE IF EXISTS sys_organization;
 
-CREATE TABLE sys_organization
-(
+CREATE TABLE sys_organization (
     id          BIGSERIAL    NOT NULL PRIMARY KEY,
     tenant_id   BIGINT       NOT NULL DEFAULT 0,
     parent_id   BIGINT       NOT NULL DEFAULT 0,
@@ -660,8 +648,7 @@ COMMENT ON COLUMN sys_organization.deleted_at IS '删除时间';
 
 DROP TABLE IF EXISTS sys_position;
 
-CREATE TABLE sys_position
-(
+CREATE TABLE sys_position (
     id          BIGSERIAL    NOT NULL PRIMARY KEY,
     tenant_id   BIGINT       NOT NULL DEFAULT 0,
     parent_id   BIGINT       NOT NULL DEFAULT 0,
@@ -714,8 +701,7 @@ COMMENT ON COLUMN sys_position.deleted_at IS '删除时间';
 
 DROP TABLE IF EXISTS sys_user;
 
-CREATE TABLE sys_user
-(
+CREATE TABLE sys_user (
     id                   BIGSERIAL    NOT NULL PRIMARY KEY,
     tenant_id            BIGINT       NOT NULL DEFAULT 0,
     uid                  VARCHAR(150) NOT NULL DEFAULT '',
@@ -809,8 +795,7 @@ COMMENT ON COLUMN sys_user.deleted_at IS '删除时间';
 
 DROP TABLE IF EXISTS sys_invite_statistic;
 
-CREATE TABLE sys_invite_statistic
-(
+CREATE TABLE sys_invite_statistic (
     id           BIGSERIAL NOT NULL PRIMARY KEY,
     tenant_id    BIGINT    NOT NULL DEFAULT 0,
     user_id      BIGINT    NOT NULL DEFAULT 0,
@@ -848,8 +833,7 @@ COMMENT ON COLUMN sys_invite_statistic.deleted_at IS '删除时间';
 
 DROP TABLE IF EXISTS sys_user_biz_relation;
 
-CREATE TABLE sys_user_biz_relation
-(
+CREATE TABLE sys_user_biz_relation (
     id            BIGSERIAL    NOT NULL PRIMARY KEY,
     tenant_id     BIGINT       NOT NULL DEFAULT 0,
     user_id       BIGINT       NOT NULL DEFAULT 0,
@@ -888,8 +872,7 @@ COMMENT ON COLUMN sys_user_biz_relation.created_at IS '创建时间';
 
 DROP TABLE IF EXISTS sys_user_role;
 
-CREATE TABLE sys_user_role
-(
+CREATE TABLE sys_user_role (
     id         BIGSERIAL NOT NULL PRIMARY KEY,
     tenant_id  BIGINT    NOT NULL DEFAULT 0,
     role_id    BIGINT    NOT NULL DEFAULT 0,
@@ -921,8 +904,7 @@ COMMENT ON COLUMN sys_user_role.created_at IS '创建时间';
 
 DROP TABLE IF EXISTS sys_entity_relation;
 
-CREATE TABLE sys_entity_relation
-(
+CREATE TABLE sys_entity_relation (
     id             BIGSERIAL     NOT NULL PRIMARY KEY,
     tenant_id      BIGINT        NOT NULL DEFAULT 0,
     biz_type       VARCHAR(100)  NOT NULL DEFAULT '',
@@ -964,8 +946,7 @@ COMMENT ON COLUMN sys_entity_relation.created_at IS '创建时间';
 
 DROP TABLE IF EXISTS sys_login_session;
 
-CREATE TABLE sys_login_session
-(
+CREATE TABLE sys_login_session (
     id                   BIGSERIAL     NOT NULL PRIMARY KEY,
     tenant_id            BIGINT        NOT NULL DEFAULT 0,
     user_id              BIGINT        NOT NULL DEFAULT 0,
@@ -1046,8 +1027,7 @@ COMMENT ON COLUMN sys_login_session.deleted_at IS '删除时间';
 
 DROP TABLE IF EXISTS sys_config;
 
-CREATE TABLE sys_config
-(
+CREATE TABLE sys_config (
     id                  BIGSERIAL     NOT NULL PRIMARY KEY,
     tenant_id           BIGINT        NOT NULL DEFAULT 0,
     title               VARCHAR(100)  NOT NULL DEFAULT '',
@@ -1106,8 +1086,7 @@ COMMENT ON COLUMN sys_config.deleted_at IS '删除时间';
 
 DROP TABLE IF EXISTS sys_keyword;
 
-CREATE TABLE sys_keyword
-(
+CREATE TABLE sys_keyword (
     id         BIGSERIAL    NOT NULL PRIMARY KEY,
     tenant_id  BIGINT       NOT NULL DEFAULT 0,
     content    VARCHAR(100) NOT NULL DEFAULT '',
@@ -1140,8 +1119,7 @@ COMMENT ON COLUMN sys_keyword.deleted_at IS '删除时间';
 
 DROP TABLE IF EXISTS sys_lang;
 
-CREATE TABLE sys_lang
-(
+CREATE TABLE sys_lang (
     id          BIGSERIAL    NOT NULL PRIMARY KEY,
     code        VARCHAR(50)  NOT NULL DEFAULT '',
     lang        VARCHAR(50)  NOT NULL DEFAULT '',
@@ -1176,8 +1154,7 @@ COMMENT ON COLUMN sys_lang.created_at IS '创建时间';
 
 DROP TABLE IF EXISTS sys_tenant_lang;
 
-CREATE TABLE sys_tenant_lang
-(
+CREATE TABLE sys_tenant_lang (
     id         BIGSERIAL NOT NULL PRIMARY KEY,
     tenant_id  BIGINT    NOT NULL DEFAULT 0,
     lang_id    BIGINT    NOT NULL DEFAULT 0,
@@ -1205,8 +1182,7 @@ COMMENT ON COLUMN sys_tenant_lang.created_at IS '创建时间';
 
 DROP TABLE IF EXISTS sys_label;
 
-CREATE TABLE sys_label
-(
+CREATE TABLE sys_label (
     id               BIGSERIAL     NOT NULL PRIMARY KEY,
     label_group_type VARCHAR(100)  NOT NULL DEFAULT '',
     code             VARCHAR(255)  NOT NULL DEFAULT '',
@@ -1270,8 +1246,7 @@ COMMENT ON COLUMN sys_label.deleted_at IS '删除时间';
 
 DROP TABLE IF EXISTS sys_entity_label;
 
-CREATE TABLE sys_entity_label
-(
+CREATE TABLE sys_entity_label (
     id              BIGSERIAL     NOT NULL PRIMARY KEY,
     tenant_id       BIGINT        NOT NULL DEFAULT 0,
     lang_id         BIGINT        NOT NULL DEFAULT 0,
@@ -1327,8 +1302,7 @@ COMMENT ON COLUMN sys_entity_label.deleted_at IS '删除时间';
 
 DROP TABLE IF EXISTS sys_catalog;
 
-CREATE TABLE sys_catalog
-(
+CREATE TABLE sys_catalog (
     id          BIGSERIAL    NOT NULL PRIMARY KEY,
     tenant_id   BIGINT       NOT NULL DEFAULT 0,
     biz_type    VARCHAR(100) NOT NULL DEFAULT '',
@@ -1376,8 +1350,7 @@ COMMENT ON COLUMN sys_catalog.deleted_at IS '删除时间';
 
 DROP TABLE IF EXISTS sys_catalog_relation;
 
-CREATE TABLE sys_catalog_relation
-(
+CREATE TABLE sys_catalog_relation (
     id            BIGSERIAL     NOT NULL PRIMARY KEY,
     tenant_id     BIGINT        NOT NULL DEFAULT 0,
     biz_type      VARCHAR(100)  NOT NULL DEFAULT '',
@@ -1420,8 +1393,7 @@ COMMENT ON COLUMN sys_catalog_relation.created_at IS '创建时间';
 
 DROP TABLE IF EXISTS sys_dict;
 
-CREATE TABLE sys_dict
-(
+CREATE TABLE sys_dict (
     id           BIGSERIAL    NOT NULL PRIMARY KEY,
     tenant_id    BIGINT       NOT NULL DEFAULT 0,
     reference_id BIGINT       NOT NULL DEFAULT 0,
@@ -1478,8 +1450,7 @@ COMMENT ON COLUMN sys_dict.deleted_at IS '删除时间';
 
 DROP TABLE IF EXISTS sys_dict_relation;
 
-CREATE TABLE sys_dict_relation
-(
+CREATE TABLE sys_dict_relation (
     id         BIGSERIAL   NOT NULL PRIMARY KEY,
     tenant_id  BIGINT      NOT NULL DEFAULT 0,
     biz_type   VARCHAR(50) NOT NULL DEFAULT '',
@@ -1512,8 +1483,7 @@ COMMENT ON COLUMN sys_dict_relation.created_at IS '创建时间';
 
 DROP TABLE IF EXISTS sys_dict_sequence;
 
-CREATE TABLE sys_dict_sequence
-(
+CREATE TABLE sys_dict_sequence (
     id         BIGSERIAL   NOT NULL PRIMARY KEY,
     tenant_id  BIGINT      NOT NULL DEFAULT 0,
     biz_type   VARCHAR(50) NOT NULL DEFAULT '',
@@ -1556,8 +1526,7 @@ COMMENT ON COLUMN sys_dict_sequence.deleted_at IS '删除时间';
 
 DROP TABLE IF EXISTS sys_tag;
 
-CREATE TABLE sys_tag
-(
+CREATE TABLE sys_tag (
     id           BIGSERIAL    NOT NULL PRIMARY KEY,
     tenant_id    BIGINT       NOT NULL DEFAULT 0,
     reference_id BIGINT       NOT NULL DEFAULT 0,
@@ -1614,8 +1583,7 @@ COMMENT ON COLUMN sys_tag.deleted_at IS '删除时间';
 
 DROP TABLE IF EXISTS sys_tag_relation;
 
-CREATE TABLE sys_tag_relation
-(
+CREATE TABLE sys_tag_relation (
     id         BIGSERIAL   NOT NULL PRIMARY KEY,
     tenant_id  BIGINT      NOT NULL DEFAULT 0,
     biz_type   VARCHAR(50) NOT NULL DEFAULT '',
@@ -1648,8 +1616,7 @@ COMMENT ON COLUMN sys_tag_relation.created_at IS '创建时间';
 
 DROP TABLE IF EXISTS sys_tag_sequence;
 
-CREATE TABLE sys_tag_sequence
-(
+CREATE TABLE sys_tag_sequence (
     id         BIGSERIAL   NOT NULL PRIMARY KEY,
     tenant_id  BIGINT      NOT NULL DEFAULT 0,
     biz_type   VARCHAR(50) NOT NULL DEFAULT '',
@@ -1692,8 +1659,7 @@ COMMENT ON COLUMN sys_tag_sequence.deleted_at IS '删除时间';
 
 DROP TABLE IF EXISTS sys_attachment;
 
-CREATE TABLE sys_attachment
-(
+CREATE TABLE sys_attachment (
     id                BIGSERIAL     NOT NULL PRIMARY KEY,
     tenant_id         BIGINT        NOT NULL DEFAULT 0,
     biz_type          VARCHAR(50)   NOT NULL DEFAULT '',
@@ -1747,8 +1713,7 @@ COMMENT ON COLUMN sys_attachment.deleted_at IS '删除时间';
 
 DROP TABLE IF EXISTS sys_attachment_relation;
 
-CREATE TABLE sys_attachment_relation
-(
+CREATE TABLE sys_attachment_relation (
     id            BIGSERIAL   NOT NULL PRIMARY KEY,
     tenant_id     BIGINT      NOT NULL DEFAULT 0,
     attachment_id BIGINT      NOT NULL DEFAULT 0,
@@ -1781,8 +1746,7 @@ COMMENT ON COLUMN sys_attachment_relation.created_at IS '创建时间';
 
 DROP TABLE IF EXISTS sys_url_log;
 
-CREATE TABLE sys_url_log
-(
+CREATE TABLE sys_url_log (
     id         BIGSERIAL    NOT NULL PRIMARY KEY,
     path       VARCHAR(250) NULL,
     start_time TIMESTAMP    NULL,
@@ -1813,8 +1777,7 @@ COMMENT ON COLUMN sys_url_log.created_at IS '创建时间';
 
 DROP TABLE IF EXISTS sys_login_log;
 
-CREATE TABLE sys_login_log
-(
+CREATE TABLE sys_login_log (
     id             BIGSERIAL     NOT NULL PRIMARY KEY,
     tenant_id      BIGINT        NOT NULL DEFAULT 0,
     biz_type       VARCHAR(50)   NOT NULL DEFAULT '',
@@ -1860,8 +1823,7 @@ COMMENT ON COLUMN sys_login_log.created_at IS '创建时间';
 
 DROP TABLE IF EXISTS sys_operation_log;
 
-CREATE TABLE sys_operation_log
-(
+CREATE TABLE sys_operation_log (
     id              BIGSERIAL    NOT NULL PRIMARY KEY,
     tenant_id       BIGINT       NOT NULL DEFAULT 0,
     biz_type        VARCHAR(50)  NOT NULL DEFAULT '',
@@ -1919,8 +1881,7 @@ COMMENT ON COLUMN sys_operation_log.created_at IS '创建时间';
 
 DROP TABLE IF EXISTS sys_application_log;
 
-CREATE TABLE sys_application_log
-(
+CREATE TABLE sys_application_log (
     id          BIGSERIAL    NOT NULL PRIMARY KEY,
     tenant_id   BIGINT       NOT NULL DEFAULT 0,
     class_name  VARCHAR(250) NULL,
@@ -1955,8 +1916,7 @@ COMMENT ON COLUMN sys_application_log.created_at IS '创建时间';
 
 DROP TABLE IF EXISTS sys_captcha_log;
 
-CREATE TABLE sys_captcha_log
-(
+CREATE TABLE sys_captcha_log (
     id                  BIGSERIAL    NOT NULL PRIMARY KEY,
     tenant_id           BIGINT       NOT NULL DEFAULT 0,
     captcha_type        VARCHAR(50)  NOT NULL DEFAULT '',
@@ -1993,8 +1953,7 @@ COMMENT ON COLUMN sys_captcha_log.created_at IS '创建时间';
 
 DROP TABLE IF EXISTS sys_search_log;
 
-CREATE TABLE sys_search_log
-(
+CREATE TABLE sys_search_log (
     id         BIGSERIAL    NOT NULL PRIMARY KEY,
     tenant_id  BIGINT       NOT NULL DEFAULT 0,
     user_id    BIGINT       NOT NULL DEFAULT 0,
@@ -2024,8 +1983,7 @@ COMMENT ON COLUMN sys_search_log.created_at IS '创建时间';
 
 DROP TABLE IF EXISTS sys_message_channel;
 
-CREATE TABLE sys_message_channel
-(
+CREATE TABLE sys_message_channel (
     id            BIGSERIAL    NOT NULL PRIMARY KEY,
     tenant_id     BIGINT       NOT NULL DEFAULT 0,
     code          VARCHAR(150) NOT NULL DEFAULT '',
@@ -2070,8 +2028,7 @@ COMMENT ON COLUMN sys_message_channel.deleted_at IS '删除时间';
 
 DROP TABLE IF EXISTS sys_message_type;
 
-CREATE TABLE sys_message_type
-(
+CREATE TABLE sys_message_type (
     id          BIGSERIAL    NOT NULL PRIMARY KEY,
     tenant_id   BIGINT       NOT NULL DEFAULT 0,
     code        VARCHAR(150) NOT NULL DEFAULT '',
@@ -2112,8 +2069,7 @@ COMMENT ON COLUMN sys_message_type.deleted_at IS '删除时间';
 
 DROP TABLE IF EXISTS sys_message_template;
 
-CREATE TABLE sys_message_template
-(
+CREATE TABLE sys_message_template (
     id              BIGSERIAL    NOT NULL PRIMARY KEY,
     tenant_id       BIGINT       NOT NULL DEFAULT 0,
     message_channel VARCHAR(100) NOT NULL DEFAULT '',
@@ -2152,8 +2108,7 @@ COMMENT ON COLUMN sys_message_template.deleted_at IS '删除时间';
 
 DROP TABLE IF EXISTS sys_message;
 
-CREATE TABLE sys_message
-(
+CREATE TABLE sys_message (
     id                   BIGSERIAL    NOT NULL PRIMARY KEY,
     tenant_id            BIGINT       NOT NULL DEFAULT 0,
     message_type         VARCHAR(100) NOT NULL DEFAULT '',
@@ -2205,8 +2160,7 @@ COMMENT ON COLUMN sys_message.deleted_at IS '删除时间';
 
 DROP TABLE IF EXISTS sys_message_user;
 
-CREATE TABLE sys_message_user
-(
+CREATE TABLE sys_message_user (
     id                  BIGSERIAL    NOT NULL PRIMARY KEY,
     tenant_id           BIGINT       NOT NULL DEFAULT 0,
     biz_type            VARCHAR(100) NOT NULL DEFAULT '',
@@ -2260,8 +2214,7 @@ COMMENT ON COLUMN sys_message_user.deleted_at IS '删除时间';
 
 DROP TABLE IF EXISTS sys_message_content;
 
-CREATE TABLE sys_message_content
-(
+CREATE TABLE sys_message_content (
     id              BIGSERIAL    NOT NULL PRIMARY KEY,
     tenant_id       BIGINT       NOT NULL DEFAULT 0,
     message_channel VARCHAR(100) NOT NULL DEFAULT '',
@@ -2311,8 +2264,7 @@ COMMENT ON COLUMN sys_message_content.deleted_at IS '删除时间';
 
 DROP TABLE IF EXISTS sys_message_history;
 
-CREATE TABLE sys_message_history
-(
+CREATE TABLE sys_message_history (
     id         BIGSERIAL    NOT NULL PRIMARY KEY,
     tenant_id  BIGINT       NOT NULL DEFAULT 0,
     biz_type   VARCHAR(100) NOT NULL DEFAULT '',
@@ -2348,8 +2300,7 @@ COMMENT ON COLUMN sys_message_history.created_at IS '创建时间';
 
 DROP TABLE IF EXISTS sys_notice;
 
-CREATE TABLE sys_notice
-(
+CREATE TABLE sys_notice (
     id             BIGSERIAL    NOT NULL PRIMARY KEY,
     tenant_id      BIGINT       NOT NULL DEFAULT 0,
     subject        VARCHAR(100) NOT NULL DEFAULT '',
@@ -2401,8 +2352,7 @@ COMMENT ON COLUMN sys_notice.deleted_at IS '删除时间';
 
 DROP TABLE IF EXISTS sys_banner;
 
-CREATE TABLE sys_banner
-(
+CREATE TABLE sys_banner (
     id                BIGSERIAL    NOT NULL PRIMARY KEY,
     tenant_id         BIGINT       NOT NULL DEFAULT 0,
     title             VARCHAR(150) NOT NULL DEFAULT '',
@@ -2455,8 +2405,7 @@ COMMENT ON COLUMN sys_banner.deleted_at IS '删除时间';
 
 DROP TABLE IF EXISTS sys_announcement;
 
-CREATE TABLE sys_announcement
-(
+CREATE TABLE sys_announcement (
     id                BIGSERIAL    NOT NULL PRIMARY KEY,
     tenant_id         BIGINT       NOT NULL DEFAULT 0,
     title             VARCHAR(150) NOT NULL DEFAULT '',
@@ -2503,8 +2452,7 @@ COMMENT ON COLUMN sys_announcement.deleted_at IS '删除时间';
 
 DROP TABLE IF EXISTS sys_link;
 
-CREATE TABLE sys_link
-(
+CREATE TABLE sys_link (
     id          BIGSERIAL     NOT NULL PRIMARY KEY,
     tenant_id   BIGINT        NOT NULL DEFAULT 0,
     title       VARCHAR(150)  NOT NULL DEFAULT '',
@@ -2550,8 +2498,7 @@ COMMENT ON COLUMN sys_link.deleted_at IS '删除时间';
 
 DROP TABLE IF EXISTS sys_region;
 
-CREATE TABLE sys_region
-(
+CREATE TABLE sys_region (
     id                 BIGSERIAL    NOT NULL PRIMARY KEY,
     parent_id          BIGINT       NOT NULL DEFAULT 0,
     type               VARCHAR(150) NOT NULL DEFAULT '',
@@ -2595,8 +2542,7 @@ COMMENT ON COLUMN sys_region.deleted_at IS '删除时间';
 
 DROP TABLE IF EXISTS sys_region_relation;
 
-CREATE TABLE sys_region_relation
-(
+CREATE TABLE sys_region_relation (
     id         BIGSERIAL   NOT NULL PRIMARY KEY,
     tenant_id  BIGINT      NOT NULL DEFAULT 0,
     region_id  BIGINT      NOT NULL DEFAULT 0,
@@ -2629,8 +2575,7 @@ COMMENT ON COLUMN sys_region_relation.created_at IS '创建时间';
 
 DROP TABLE IF EXISTS sys_address;
 
-CREATE TABLE sys_address
-(
+CREATE TABLE sys_address (
     id          BIGSERIAL    NOT NULL PRIMARY KEY,
     tenant_id   BIGINT       NOT NULL DEFAULT 0,
     biz_type    VARCHAR(50)  NOT NULL DEFAULT '',
@@ -2693,8 +2638,7 @@ COMMENT ON COLUMN sys_address.deleted_at IS '删除时间';
 
 DROP TABLE IF EXISTS sys_address_relation;
 
-CREATE TABLE sys_address_relation
-(
+CREATE TABLE sys_address_relation (
     id         BIGSERIAL   NOT NULL PRIMARY KEY,
     tenant_id  BIGINT      NOT NULL DEFAULT 0,
     address_id BIGINT      NOT NULL DEFAULT 0,
@@ -2732,8 +2676,7 @@ COMMENT ON COLUMN sys_address_relation.created_at IS '创建时间';
 
 DROP TABLE IF EXISTS sys_job;
 
-CREATE TABLE sys_job
-(
+CREATE TABLE sys_job (
     id          BIGSERIAL     NOT NULL PRIMARY KEY,
     code        VARCHAR(150)  NOT NULL DEFAULT '',
     classname   VARCHAR(255)  NOT NULL DEFAULT '',
@@ -2789,8 +2732,7 @@ COMMENT ON COLUMN sys_job.deleted_at IS '删除时间';
 
 DROP TABLE IF EXISTS sys_client;
 
-CREATE TABLE sys_client
-(
+CREATE TABLE sys_client (
     id                            BIGSERIAL     NOT NULL PRIMARY KEY,
     client_id                     VARCHAR(150)  NOT NULL DEFAULT '',
     client_id_issued_at           TIMESTAMP,
@@ -2849,8 +2791,7 @@ COMMENT ON COLUMN sys_client.deleted_at IS '删除时间';
 
 DROP TABLE IF EXISTS sys_authorization;
 
-CREATE TABLE sys_authorization
-(
+CREATE TABLE sys_authorization (
     id                            BIGSERIAL    NOT NULL PRIMARY KEY,
     tenant_id                     BIGINT       NOT NULL DEFAULT 0,
     uid                           VARCHAR(200) NOT NULL DEFAULT '',
@@ -2939,8 +2880,7 @@ COMMENT ON COLUMN sys_authorization.deleted_at IS '删除时间';
 
 DROP TABLE IF EXISTS sys_authorization_consent;
 
-CREATE TABLE sys_authorization_consent
-(
+CREATE TABLE sys_authorization_consent (
     id             BIGSERIAL     NOT NULL PRIMARY KEY,
     tenant_id      BIGINT        NOT NULL DEFAULT 0,
     uid            VARCHAR(100)  NOT NULL DEFAULT '',
@@ -2985,8 +2925,7 @@ COMMENT ON COLUMN sys_authorization_consent.deleted_at IS '删除时间';
 
 DROP TABLE IF EXISTS sys_chat_session;
 
-CREATE TABLE sys_chat_session
-(
+CREATE TABLE sys_chat_session (
     id                   BIGSERIAL    NOT NULL PRIMARY KEY,
     tenant_id            BIGINT       NOT NULL DEFAULT 0,
     biz_type             VARCHAR(50)  NOT NULL DEFAULT '',
@@ -3040,8 +2979,7 @@ COMMENT ON COLUMN sys_chat_session.deleted_at IS '删除时间';
 
 DROP TABLE IF EXISTS sys_chat_entity_session;
 
-CREATE TABLE sys_chat_entity_session
-(
+CREATE TABLE sys_chat_entity_session (
     id                   BIGSERIAL NOT NULL PRIMARY KEY,
     tenant_id            BIGINT    NOT NULL DEFAULT 0,
     user_id              BIGINT    NOT NULL DEFAULT 0,
@@ -3100,8 +3038,7 @@ COMMENT ON COLUMN sys_chat_entity_session.deleted_at IS '删除时间';
 
 DROP TABLE IF EXISTS sys_chat_message;
 
-CREATE TABLE sys_chat_message
-(
+CREATE TABLE sys_chat_message (
     id                   BIGSERIAL    NOT NULL PRIMARY KEY,
     tenant_id            BIGINT       NOT NULL DEFAULT 0,
     biz_id               BIGINT       NOT NULL DEFAULT 0,
@@ -3156,8 +3093,7 @@ COMMENT ON COLUMN sys_chat_message.deleted_at IS '删除时间';
 
 DROP TABLE IF EXISTS sys_chat_message_content;
 
-CREATE TABLE sys_chat_message_content
-(
+CREATE TABLE sys_chat_message_content (
     id              BIGSERIAL NOT NULL PRIMARY KEY,
     tenant_id       BIGINT    NOT NULL DEFAULT 0,
     chat_session_id BIGINT    NOT NULL DEFAULT 0,
@@ -3203,8 +3139,7 @@ COMMENT ON COLUMN sys_chat_message_content.deleted_at IS '删除时间';
 
 DROP TABLE IF EXISTS sys_chat_entity_message;
 
-CREATE TABLE sys_chat_entity_message
-(
+CREATE TABLE sys_chat_entity_message (
     id              BIGSERIAL NOT NULL PRIMARY KEY,
     tenant_id       BIGINT    NOT NULL DEFAULT 0,
     chat_session_id BIGINT    NOT NULL DEFAULT 0,
@@ -3256,8 +3191,7 @@ COMMENT ON COLUMN sys_chat_entity_message.deleted_at IS '删除时间';
 
 DROP TABLE IF EXISTS sys_ai_model;
 
-CREATE TABLE sys_ai_model
-(
+CREATE TABLE sys_ai_model (
     id               BIGSERIAL    NOT NULL PRIMARY KEY,
     tenant_id        BIGINT       NOT NULL DEFAULT 0,
     code             VARCHAR(150) NOT NULL DEFAULT '',
@@ -3313,8 +3247,7 @@ COMMENT ON COLUMN sys_ai_model.deleted_at IS '删除时间';
 
 DROP TABLE IF EXISTS sys_ai_mcp_server;
 
-CREATE TABLE sys_ai_mcp_server
-(
+CREATE TABLE sys_ai_mcp_server (
     id          BIGSERIAL    NOT NULL PRIMARY KEY,
     tenant_id   BIGINT       NOT NULL DEFAULT 0,
     code        VARCHAR(150) NOT NULL DEFAULT '',
@@ -3368,8 +3301,7 @@ COMMENT ON COLUMN sys_ai_mcp_server.deleted_at IS '删除时间';
 
 DROP TABLE IF EXISTS sys_ai_tool;
 
-CREATE TABLE sys_ai_tool
-(
+CREATE TABLE sys_ai_tool (
     id          BIGSERIAL    NOT NULL PRIMARY KEY,
     tenant_id   BIGINT       NOT NULL DEFAULT 0,
     code        VARCHAR(150) NOT NULL DEFAULT '',
@@ -3413,8 +3345,7 @@ COMMENT ON COLUMN sys_ai_tool.deleted_at IS '删除时间';
 
 DROP TABLE IF EXISTS sys_ai_agent;
 
-CREATE TABLE sys_ai_agent
-(
+CREATE TABLE sys_ai_agent (
     id            BIGSERIAL     NOT NULL PRIMARY KEY,
     tenant_id     BIGINT        NOT NULL DEFAULT 0,
     code          VARCHAR(150)  NOT NULL DEFAULT '',
@@ -3468,8 +3399,7 @@ COMMENT ON COLUMN sys_ai_agent.deleted_at IS '删除时间';
 
 DROP TABLE IF EXISTS sys_ai_relation;
 
-CREATE TABLE sys_ai_relation
-(
+CREATE TABLE sys_ai_relation (
     id         BIGSERIAL    NOT NULL PRIMARY KEY,
     tenant_id  BIGINT       NOT NULL DEFAULT 0,
     entity_id  BIGINT       NOT NULL DEFAULT 0,
@@ -3510,8 +3440,7 @@ COMMENT ON COLUMN sys_ai_relation.deleted_at IS '删除时间';
 
 DROP TABLE IF EXISTS sys_ai_kb;
 
-CREATE TABLE sys_ai_kb
-(
+CREATE TABLE sys_ai_kb (
     id                   BIGSERIAL      NOT NULL PRIMARY KEY,
     tenant_id            BIGINT         NOT NULL DEFAULT 0,
     code                 VARCHAR(150)   NOT NULL DEFAULT '',
@@ -3567,8 +3496,7 @@ COMMENT ON COLUMN sys_ai_kb.deleted_at IS '删除时间';
 
 DROP TABLE IF EXISTS sys_ai_kb_item;
 
-CREATE TABLE sys_ai_kb_item
-(
+CREATE TABLE sys_ai_kb_item (
     id             BIGSERIAL    NOT NULL PRIMARY KEY,
     tenant_id      BIGINT       NOT NULL DEFAULT 0,
     kb_id          BIGINT       NOT NULL DEFAULT 0,
@@ -3635,8 +3563,7 @@ COMMENT ON COLUMN sys_ai_kb_item.deleted_at IS '删除时间';
 
 DROP TABLE IF EXISTS sys_ai_kb_chunk;
 
-CREATE TABLE sys_ai_kb_chunk
-(
+CREATE TABLE sys_ai_kb_chunk (
     id              BIGSERIAL    NOT NULL PRIMARY KEY,
     tenant_id       BIGINT       NOT NULL DEFAULT 0,
     kb_id           BIGINT       NOT NULL DEFAULT 0,
@@ -3709,8 +3636,7 @@ COMMENT ON COLUMN sys_ai_kb_chunk.deleted_at IS '删除时间';
 
 DROP TABLE IF EXISTS sys_ai_kb_task;
 
-CREATE TABLE sys_ai_kb_task
-(
+CREATE TABLE sys_ai_kb_task (
     id            BIGSERIAL    NOT NULL PRIMARY KEY,
     tenant_id     BIGINT       NOT NULL DEFAULT 0,
     kb_id         BIGINT       NOT NULL DEFAULT 0,
@@ -3766,8 +3692,7 @@ COMMENT ON COLUMN sys_ai_kb_task.deleted_at IS '删除时间';
 
 DROP TABLE IF EXISTS sys_ai_api_key;
 
-CREATE TABLE sys_ai_api_key
-(
+CREATE TABLE sys_ai_api_key (
     id          BIGSERIAL    NOT NULL PRIMARY KEY,
     tenant_id   BIGINT       NOT NULL DEFAULT 0,
     biz_type    VARCHAR(150) NOT NULL DEFAULT '',
@@ -3813,19 +3738,23 @@ COMMENT ON COLUMN sys_ai_api_key.deleted_at IS '删除时间';
 
 DROP TABLE IF EXISTS sys_ai_session;
 
-CREATE TABLE IF NOT EXISTS sys_ai_session
-(
-    id            BIGSERIAL    NOT NULL PRIMARY KEY,
-    tenant_id     BIGINT       NOT NULL DEFAULT 0,
-    user_id       VARCHAR(150) NOT NULL DEFAULT '',
-    session_id    VARCHAR(150) NOT NULL,
-    metadata      TEXT         NOT NULL,
-    event_version BIGINT       NOT NULL DEFAULT 0,
-    expires_at    TIMESTAMP    NULL,
-    version       BIGINT       NOT NULL DEFAULT 0,
-    active        SMALLINT     NOT NULL DEFAULT 1,
-    created_by    BIGINT       NOT NULL DEFAULT 0,
-    created_at    TIMESTAMP    NOT NULL DEFAULT NOW()
+CREATE TABLE IF NOT EXISTS sys_ai_session (
+    id              BIGSERIAL    NOT NULL PRIMARY KEY,
+    tenant_id       BIGINT       NOT NULL DEFAULT 0,
+    user_id         VARCHAR(150) NOT NULL DEFAULT '',
+    biz_type        VARCHAR(150) NOT NULL DEFAULT '',
+    chat_type       VARCHAR(150) NOT NULL DEFAULT '',
+    chat_agent_code VARCHAR(150) NOT NULL DEFAULT '',
+    chat_model_code VARCHAR(150) NOT NULL DEFAULT '',
+    chat_kb_code    VARCHAR(150) NOT NULL DEFAULT '',
+    session_id      VARCHAR(150) NOT NULL,
+    metadata        TEXT         NOT NULL,
+    event_version   BIGINT       NOT NULL DEFAULT 0,
+    expires_at      TIMESTAMP    NULL,
+    version         BIGINT       NOT NULL DEFAULT 0,
+    active          SMALLINT     NOT NULL DEFAULT 1,
+    created_by      BIGINT       NOT NULL DEFAULT 0,
+    created_at      TIMESTAMP    NOT NULL DEFAULT NOW()
 );
 
 CREATE UNIQUE INDEX ux_sys_ai_session__session_id ON sys_ai_session (session_id);
@@ -3852,8 +3781,7 @@ COMMENT ON COLUMN sys_ai_session.created_at IS '创建时间';
 
 DROP TABLE IF EXISTS sys_ai_session_index;
 
-CREATE TABLE IF NOT EXISTS sys_ai_session_index
-(
+CREATE TABLE IF NOT EXISTS sys_ai_session_index (
     id         BIGSERIAL    NOT NULL PRIMARY KEY,
     tenant_id  BIGINT       NOT NULL DEFAULT 0,
     session_id VARCHAR(150) NOT NULL,
@@ -3877,8 +3805,7 @@ COMMENT ON COLUMN sys_ai_session_index.attr_value IS '属性值';
 
 DROP TABLE IF EXISTS sys_ai_session_event;
 
-CREATE TABLE IF NOT EXISTS sys_ai_session_event
-(
+CREATE TABLE IF NOT EXISTS sys_ai_session_event (
     id               BIGSERIAL    NOT NULL PRIMARY KEY,
     tenant_id        BIGINT       NOT NULL DEFAULT 0,
     session_id       VARCHAR(150) NOT NULL,
@@ -3927,8 +3854,7 @@ COMMENT ON COLUMN sys_ai_session_event.created_at IS '创建时间';
 
 DROP TABLE IF EXISTS sys_ai_usage;
 
-CREATE TABLE sys_ai_usage
-(
+CREATE TABLE sys_ai_usage (
     id                BIGSERIAL    NOT NULL PRIMARY KEY,
     tenant_id         BIGINT       NOT NULL DEFAULT 0,
     user_id           BIGINT       NOT NULL DEFAULT 0,
@@ -3986,8 +3912,7 @@ COMMENT ON COLUMN sys_ai_usage.deleted_at IS '删除时间';
 
 DROP TABLE IF EXISTS sys_open_wxmp_app;
 
-CREATE TABLE sys_open_wxmp_app
-(
+CREATE TABLE sys_open_wxmp_app (
     id          BIGSERIAL    NOT NULL PRIMARY KEY,
     tenant_id   BIGINT       NOT NULL DEFAULT 0,
     title       VARCHAR(100) NOT NULL DEFAULT '',
@@ -4038,8 +3963,7 @@ COMMENT ON COLUMN sys_open_wxmp_app.deleted_at IS '删除时间';
 
 DROP TABLE IF EXISTS sys_open_wxma_app;
 
-CREATE TABLE sys_open_wxma_app
-(
+CREATE TABLE sys_open_wxma_app (
     id          BIGSERIAL    NOT NULL PRIMARY KEY,
     tenant_id   BIGINT       NOT NULL DEFAULT 0,
     title       VARCHAR(100) NOT NULL DEFAULT '',
@@ -4088,8 +4012,7 @@ COMMENT ON COLUMN sys_open_wxma_app.deleted_at IS '删除时间';
 
 DROP TABLE IF EXISTS sys_open_wxcp_app;
 
-CREATE TABLE sys_open_wxcp_app
-(
+CREATE TABLE sys_open_wxcp_app (
     id          BIGSERIAL    NOT NULL PRIMARY KEY,
     tenant_id   BIGINT       NOT NULL DEFAULT 0,
     title       VARCHAR(100) NOT NULL DEFAULT '',
@@ -4136,8 +4059,7 @@ COMMENT ON COLUMN sys_open_wxcp_app.deleted_at IS '删除时间';
 
 DROP TABLE IF EXISTS sys_open_lark_app;
 
-CREATE TABLE sys_open_lark_app
-(
+CREATE TABLE sys_open_lark_app (
     id          BIGSERIAL    NOT NULL PRIMARY KEY,
     tenant_id   BIGINT       NOT NULL DEFAULT 0,
     title       VARCHAR(100) NOT NULL DEFAULT '',
@@ -4184,8 +4106,7 @@ COMMENT ON COLUMN sys_open_lark_app.deleted_at IS '删除时间';
 
 DROP TABLE IF EXISTS sys_open_dingtalk_app;
 
-CREATE TABLE sys_open_dingtalk_app
-(
+CREATE TABLE sys_open_dingtalk_app (
     id          BIGSERIAL    NOT NULL PRIMARY KEY,
     tenant_id   BIGINT       NOT NULL DEFAULT 0,
     title       VARCHAR(100) NOT NULL DEFAULT '',

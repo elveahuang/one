@@ -58,7 +58,7 @@ public enum AiServiceProvider implements BaseEnum<String> {
     // ------------------------------------------------------------------------
 
     public static AiServiceProvider getChatFactoryProvider(String provider) {
-        return BaseEnum.getEnumByValue(provider, AiServiceProvider.class, AiServiceProvider.SPRING_AI_DEEPSEEK);
+        return BaseEnum.getEnumByValue(provider, AiServiceProvider.class, AiServiceProvider.SPRING_AI_OPENAI);
     }
 
     public static AiServiceProvider getEmbeddingFactoryProvider(String provider) {

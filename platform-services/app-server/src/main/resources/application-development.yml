@@ -122,7 +122,7 @@ platform:
                     api-key: ${DASHSCOPE_API_KEY}
                     base-url: https://dashscope.aliyuncs.com/compatible-mode/v1
                 chat:
-                    name: deepseek-v4-flash
+                    name: deepseek-v4.1-flash
                 embedding:
                     name: text-embedding-v4
             aliyun:
@@ -131,7 +131,7 @@ platform:
                     api-key: ${DASHSCOPE_API_KEY}
                     base-url: https://dashscope.aliyuncs.com/compatible-mode/v1
                 chat:
-                    name: deepseek-v4-flash
+                    name: deepseek-v4.1-flash
                 embedding:
                     name: text-embedding-v4
                 image:
@@ -145,7 +145,7 @@ platform:
                 commons:
                     api-key: ${HUNYUAN_API_KEY}
                 chat:
-                    name: deepseek-v4-flash
+                    name: deepseek-v4.1-flash
             orcarouter:
                 enabled: true
                 commons:

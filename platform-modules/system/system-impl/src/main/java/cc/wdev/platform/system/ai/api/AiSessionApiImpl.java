@@ -3,12 +3,15 @@ package cc.wdev.platform.system.ai.api;
 import cc.wdev.platform.commons.enums.ActiveTypeEnum;
 import cc.wdev.platform.commons.utils.GsonUtils;
 import cc.wdev.platform.commons.utils.ObjectUtils;
+import cc.wdev.platform.commons.utils.SecurityUtils;
 import cc.wdev.platform.commons.utils.StringUtils;
 import cc.wdev.platform.system.ai.domain.entity.AiSessionEntity;
 import cc.wdev.platform.system.ai.domain.entity.AiSessionEventEntity;
+import cc.wdev.platform.system.ai.domain.request.AiSessionEventMetadataSaveRequest;
 import cc.wdev.platform.system.ai.domain.request.AiSessionEventRequest;
 import cc.wdev.platform.system.ai.domain.request.AiSessionEventSaveRequest;
 import cc.wdev.platform.system.ai.domain.vo.AiSessionEventVo;
+import cc.wdev.platform.system.ai.enums.AiGreetingTemplateEnum;
 import cc.wdev.platform.system.ai.service.AiSessionEventService;
 import cc.wdev.platform.system.ai.service.AiSessionService;
 import lombok.AllArgsConstructor;
@@ -23,8 +26,6 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.LinkedHashMap;
 import java.util.Map;
-
-import static cc.wdev.platform.commons.utils.StringUtils.nvl;
 
 /**
  * @author elvea
@@ -55,17 +56,38 @@ public class AiSessionApiImpl implements AiSessionApi {
     }
 
     /**
-     * @see AiSessionApi#resolveGreetingEvent(AiSessionEventSaveRequest)
+     * @see AiSessionApi#resolveGreetingEvent(AiSessionEventRequest)
+     */
+    @Override
+    @Transactional
+    public String resolveGreetingEvent(AiSessionEventRequest request) {
+        AiSessionEventSaveRequest saveRequest = AiSessionEventSaveRequest.builder()
+            .tenantId(SecurityUtils.getTid())
+            .userId(SecurityUtils.getUid())
+            .sessionId(request.getConversationId())
+            .bizType(request.getBizType())
+            .chatType(request.getChatType())
+            .template(AiGreetingTemplateEnum.GREETING_DEFAULT_TEMPLATE.getValue())
+            .payload("")
+            .newSession(Boolean.FALSE)
+            .build();
+        return this.saveGreetingEvent(saveRequest);
+    }
+
+    /**
+     * @see AiSessionApi#saveGreetingEvent(AiSessionEventSaveRequest)
      */
     @Override
     @Transactional(rollbackFor = Exception.class)
-    public String resolveGreetingEvent(AiSessionEventSaveRequest request) {
+    public String saveGreetingEvent(AiSessionEventSaveRequest request) {
         // 检查对话是否存在
         AiSessionEntity session = StringUtils.isNotEmpty(request.getSessionId())
             ? aiSessionService.getSession(request.getSessionId(), request.getUserId(), request.getTenantId())
             : null;
 
-        if (session == null && StringUtils.isEmpty(request.getSessionId())) {
+        // 显式要求新建时不复用最近会话，否则「新建对话」会拿到旧会话、界面看起来没反应
+        boolean forceNew = Boolean.TRUE.equals(request.getNewSession());
+        if (session == null && StringUtils.isEmpty(request.getSessionId()) && !forceNew) {
             Page<AiSessionEntity> latestPage = aiSessionService.findPageByUserId(
                 String.valueOf(request.getUserId()), request.getTenantId(), request.getBizType(), PageRequest.of(0, 1));
             if (latestPage != null && !latestPage.isEmpty()) {
@@ -125,18 +147,18 @@ public class AiSessionApiImpl implements AiSessionApi {
     }
 
     /**
-     * @see AiSessionApi#updateEventMetadata
+     * @see AiSessionApi#updateEventMetadata(AiSessionEventMetadataSaveRequest)
      */
     @Override
     @Transactional(rollbackFor = Exception.class)
-    public boolean updateEventMetadata(Long tenantId, Long userId, String sessionId, String eventId, String metadataJson) {
-        if (!ObjectUtils.isValidId(userId) || StringUtils.isEmpty(eventId)) {
+    public boolean updateEventMetadata(AiSessionEventMetadataSaveRequest request) {
+        if (!ObjectUtils.isValidId(request.getUserId()) || StringUtils.isEmpty(request.getEventId())) {
             return false;
         }
-        AiSessionEventEntity event = aiSessionEventService.findBySessionEventId(eventId);
+        AiSessionEventEntity event = aiSessionEventService.findBySessionEventId(request.getEventId());
         if (event == null) {
             try {
-                Long numericId = Long.parseLong(eventId);
+                Long numericId = Long.parseLong(request.getEventId());
                 event = aiSessionEventService.findById(numericId);
             } catch (NumberFormatException ignored) {
             }
@@ -144,13 +166,13 @@ public class AiSessionApiImpl implements AiSessionApi {
         if (event == null) {
             return false;
         }
-        String targetSessionId = StringUtils.isNotEmpty(sessionId) ? sessionId : event.getSessionId();
+        String sessionId = StringUtils.isNotEmpty(request.getSessionId()) ? request.getSessionId() : event.getSessionId();
         AiSessionEntity session = aiSessionService.getSession(
-            targetSessionId, userId, ObjectUtils.isValidId(tenantId) ? tenantId : null);
+            sessionId, request.getUserId(), ObjectUtils.isValidId(request.getTenantId()) ? request.getTenantId() : null);
         if (session == null || !session.getSessionId().equals(event.getSessionId())) {
             return false;
         }
-        event.setMetadata(StringUtils.nvl(metadataJson, "{}"));
+        event.setMetadata(StringUtils.nvl(request.getMetadata(), "{}"));
         aiSessionEventService.save(event);
         return true;
     }

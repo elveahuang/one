@@ -16,10 +16,7 @@ import cc.wdev.platform.commons.ai.ui.UiComponentManager;
 import cc.wdev.platform.commons.ai.ui.UiOutputConverter;
 import cc.wdev.platform.commons.ai.ui.UiResponse;
 import cc.wdev.platform.commons.core.tenant.TenantContext;
-import cc.wdev.platform.commons.utils.CollectionUtils;
-import cc.wdev.platform.commons.utils.GsonUtils;
-import cc.wdev.platform.commons.utils.SecurityUtils;
-import cc.wdev.platform.commons.utils.StringUtils;
+import cc.wdev.platform.commons.utils.*;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.collections4.MapUtils;
 import org.jetbrains.annotations.NotNull;
@@ -140,9 +137,13 @@ public abstract class AiUtils {
      */
     public static ChatClient.ChatClientRequestSpec processChatSpec(ChatClient chatClient, SimpleChatRequest request) {
         Map<String, Object> params = new HashMap<>();
-        params.put(CHAT_CONTEXT_SESSION, request.getConversationId());
+        params.put(CHAT_CONTEXT_SESSION, StringUtils.nvl(request.getConversationId()));
         params.put(CHAT_CONTEXT_USER_ID, StringUtils.nvl(String.valueOf(SecurityUtils.getUid()), String.valueOf(request.getUserId())));
-        params.put(CHAT_CONTEXT_TENANT_ID, request.getTenantId());
+        // tenantId 前端不传（只在请求头 x-tenant-id 携带），需回落到当前租户上下文；
+        // toolContext 内部用 Assert.noNullElements 校验，任何 null 值都会抛
+        // IllegalArgumentException: context values cannot contain null elements
+        Long tenantId = ObjectUtils.isValidId(request.getTenantId()) ? request.getTenantId() : TenantContext.getTenantId();
+        params.put(CHAT_CONTEXT_TENANT_ID, tenantId == null ? 0L : tenantId);
         params.put(CHAT_CONTEXT_CHAT_BIZ_TYPE, StringUtils.nvl(request.getBizType()));
         params.put(CHAT_CONTEXT_CHAT_TYPE, StringUtils.nvl(request.getChatType()));
         params.put(CHAT_CONTEXT_AGENT_CODE, StringUtils.nvl(request.getAgentCode()));
@@ -150,8 +151,14 @@ public abstract class AiUtils {
         params.put(CHAT_CONTEXT_KB_CODE, StringUtils.nvl(request.getKbCode()));
         // 合入业务扩展参数（如 externalInd）；固定上下文 key 优先，防止外部参数覆盖安全字段
         if (request.getParams() != null) {
-            request.getParams().forEach(params::putIfAbsent);
+            request.getParams().forEach((key, value) -> {
+                if (key != null && value != null) {
+                    params.putIfAbsent(key, value);
+                }
+            });
         }
+        // toolContext 不接受 null value，兜底剔除（外部扩展参数可能带入 null）
+        params.values().removeIf(Objects::isNull);
 
         ChatClient.ChatClientRequestSpec spec = chatClient.prompt().toolContext(params).advisors(a -> {
             a.params(params);

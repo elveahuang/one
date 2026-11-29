@@ -16,8 +16,7 @@ USE one_platform;
 
 DROP TABLE IF EXISTS sys_biz_type;
 
-CREATE TABLE sys_biz_type
-(
+CREATE TABLE sys_biz_type (
     `id`             BIGINT        NOT NULL PRIMARY KEY AUTO_INCREMENT COMMENT 'ID',
     `biz_group_type` VARCHAR(150)  NOT NULL DEFAULT '' COMMENT '业务分组',
     `biz_scope_type` VARCHAR(150)  NOT NULL DEFAULT '' COMMENT '业务范围',
@@ -50,8 +49,7 @@ CREATE INDEX ix_sys_biz_type__key ON sys_biz_type (biz_group_type, biz_type);
 
 DROP TABLE IF EXISTS sys_identity;
 
-CREATE TABLE sys_identity
-(
+CREATE TABLE sys_identity (
     `id`         BIGINT       NOT NULL PRIMARY KEY AUTO_INCREMENT COMMENT 'ID',
     `uid`        VARCHAR(150) NOT NULL DEFAULT '' COMMENT '用户标识',
     `status`     SMALLINT     NOT NULL DEFAULT 1 COMMENT '状态',
@@ -75,8 +73,7 @@ CREATE INDEX ix_sys_identity__uid ON sys_identity (uid);
 
 DROP TABLE IF EXISTS sys_tenant;
 
-CREATE TABLE sys_tenant
-(
+CREATE TABLE sys_tenant (
     `id`                     BIGINT       NOT NULL PRIMARY KEY AUTO_INCREMENT COMMENT 'ID',
     `code`                   VARCHAR(150) NOT NULL DEFAULT '' COMMENT '租户编号',
     `title`                  VARCHAR(255) NOT NULL DEFAULT '' COMMENT '名称',
@@ -115,8 +112,7 @@ CREATE INDEX ix_sys_tenant__code ON sys_tenant (code);
 
 DROP TABLE IF EXISTS sys_authority;
 
-CREATE TABLE sys_authority
-(
+CREATE TABLE sys_authority (
     `id`                   BIGINT       NOT NULL PRIMARY KEY AUTO_INCREMENT COMMENT 'ID',
     `parent_id`            BIGINT       NOT NULL DEFAULT 0 COMMENT 'Parent ID',
     `code`                 VARCHAR(100) NOT NULL DEFAULT '' COMMENT '编码',
@@ -153,8 +149,7 @@ CREATE INDEX ix_sys_authority__code ON sys_authority (code);
 
 DROP TABLE IF EXISTS sys_package;
 
-CREATE TABLE sys_package
-(
+CREATE TABLE sys_package (
     `id`          BIGINT        NOT NULL PRIMARY KEY AUTO_INCREMENT COMMENT 'ID',
     `biz_type`    VARCHAR(100)  NOT NULL DEFAULT '' COMMENT '业务类型',
     `code`        VARCHAR(150)  NOT NULL DEFAULT '' COMMENT '编号',
@@ -187,8 +182,7 @@ CREATE INDEX ix_sys_package__code ON sys_package (code);
 
 DROP TABLE IF EXISTS sys_package_item;
 
-CREATE TABLE sys_package_item
-(
+CREATE TABLE sys_package_item (
     `id`                    BIGINT         NOT NULL PRIMARY KEY AUTO_INCREMENT COMMENT 'ID',
     `biz_type`              VARCHAR(100)   NOT NULL DEFAULT '' COMMENT '业务类型',
     `package_id`            BIGINT         NOT NULL DEFAULT 0 COMMENT '套餐ID',
@@ -223,8 +217,7 @@ CREATE INDEX ix_sys_package_item__code ON sys_package_item (code);
 
 DROP TABLE IF EXISTS sys_entity_authority;
 
-CREATE TABLE sys_entity_authority
-(
+CREATE TABLE sys_entity_authority (
     `id`           BIGINT       NOT NULL PRIMARY KEY AUTO_INCREMENT COMMENT 'ID',
     `tenant_id`    BIGINT       NOT NULL DEFAULT 0 COMMENT '租户ID',
     `biz_type`     VARCHAR(100) NOT NULL DEFAULT '' COMMENT '业务类型',
@@ -246,8 +239,7 @@ CREATE UNIQUE INDEX ux_sys_entity_authority__entity_authority ON sys_entity_auth
 
 DROP TABLE IF EXISTS sys_entity_package;
 
-CREATE TABLE sys_entity_package
-(
+CREATE TABLE sys_entity_package (
     `id`                BIGINT       NOT NULL PRIMARY KEY AUTO_INCREMENT COMMENT 'ID',
     `tenant_id`         BIGINT       NOT NULL DEFAULT 0 COMMENT '租户ID',
     `biz_type`          VARCHAR(100) NOT NULL DEFAULT '' COMMENT '业务类型',
@@ -278,8 +270,7 @@ CREATE INDEX ix_sys_package_entity__biz_type ON sys_entity_package (biz_type, en
 
 DROP TABLE IF EXISTS sys_package_log;
 
-CREATE TABLE sys_package_log
-(
+CREATE TABLE sys_package_log (
     `id`          BIGINT       NOT NULL PRIMARY KEY AUTO_INCREMENT COMMENT 'ID',
     `tenant_id`   BIGINT       NOT NULL DEFAULT 0 COMMENT '租户ID',
     `biz_type`    VARCHAR(100) NOT NULL DEFAULT '' COMMENT '业务类型',
@@ -309,8 +300,7 @@ CREATE INDEX ix_sys_package_log__package_id ON sys_package_log (package_id);
 
 DROP TABLE IF EXISTS sys_entity_open_id;
 
-CREATE TABLE sys_entity_open_id
-(
+CREATE TABLE sys_entity_open_id (
     `id`         BIGINT       NOT NULL PRIMARY KEY AUTO_INCREMENT COMMENT 'ID',
     `tenant_id`  BIGINT       NOT NULL DEFAULT 0 COMMENT '租户ID',
     `biz_type`   VARCHAR(100) NOT NULL DEFAULT '' COMMENT '业务类型',
@@ -343,8 +333,7 @@ CREATE UNIQUE INDEX ix_sys_entity_open__tenant_id_union_id_open_id ON sys_entity
 
 DROP TABLE IF EXISTS sys_role;
 
-CREATE TABLE sys_role
-(
+CREATE TABLE sys_role (
     `id`              BIGINT       NOT NULL PRIMARY KEY AUTO_INCREMENT COMMENT 'ID',
     `tenant_id`       BIGINT       NOT NULL DEFAULT 0 COMMENT '租户ID',
     `biz_type`        VARCHAR(100) NOT NULL DEFAULT '' COMMENT '业务类型',
@@ -376,8 +365,7 @@ CREATE INDEX ix_sys_role__code ON sys_role (code);
 
 DROP TABLE IF EXISTS sys_organization;
 
-CREATE TABLE sys_organization
-(
+CREATE TABLE sys_organization (
     `id`          BIGINT       NOT NULL PRIMARY KEY AUTO_INCREMENT COMMENT 'ID',
     `tenant_id`   BIGINT       NOT NULL DEFAULT 0 COMMENT '租户ID',
     `parent_id`   BIGINT       NOT NULL DEFAULT 0 COMMENT '父级ID',
@@ -409,8 +397,7 @@ CREATE INDEX ix_sys_organization__code ON sys_organization (code);
 
 DROP TABLE IF EXISTS sys_position;
 
-CREATE TABLE sys_position
-(
+CREATE TABLE sys_position (
     `id`          BIGINT       NOT NULL PRIMARY KEY AUTO_INCREMENT COMMENT 'ID',
     `tenant_id`   BIGINT       NOT NULL DEFAULT 0 COMMENT '租户ID',
     `parent_id`   BIGINT       NOT NULL DEFAULT 0 COMMENT '父级ID',
@@ -442,8 +429,7 @@ CREATE INDEX ix_sys_position__code ON sys_position (code);
 
 DROP TABLE IF EXISTS sys_user;
 
-CREATE TABLE sys_user
-(
+CREATE TABLE sys_user (
     `id`                   BIGINT       NOT NULL PRIMARY KEY AUTO_INCREMENT COMMENT 'ID',
     `tenant_id`            BIGINT       NOT NULL DEFAULT 0 COMMENT '租户ID',
     `uid`                  VARCHAR(150) NOT NULL DEFAULT '' COMMENT 'UUID',
@@ -497,8 +483,7 @@ CREATE INDEX ix_sys_user__invite_by ON sys_user (invite_by);
 
 DROP TABLE IF EXISTS sys_invite_statistic;
 
-CREATE TABLE sys_invite_statistic
-(
+CREATE TABLE sys_invite_statistic (
     `id`           BIGINT   NOT NULL PRIMARY KEY AUTO_INCREMENT COMMENT 'ID（用此ID生成邀请码）',
     `tenant_id`    BIGINT   NOT NULL DEFAULT 0 COMMENT '租户ID',
     `user_id`      BIGINT   NOT NULL DEFAULT 0 COMMENT '用户ID',
@@ -522,8 +507,7 @@ CREATE UNIQUE INDEX ix_sys_invite_statistic__user_id ON sys_invite_statistic (us
 
 DROP TABLE IF EXISTS sys_user_biz_relation;
 
-CREATE TABLE sys_user_biz_relation
-(
+CREATE TABLE sys_user_biz_relation (
     `id`            BIGINT       NOT NULL PRIMARY KEY AUTO_INCREMENT COMMENT '本地主键',
     `tenant_id`     BIGINT       NOT NULL DEFAULT 0 COMMENT '租户ID',
     `user_id`       BIGINT       NOT NULL DEFAULT 0 COMMENT '用户ID',
@@ -549,8 +533,7 @@ CREATE INDEX uk_sys_user_biz_relation__biz_type ON sys_user_biz_relation (biz_id
 
 DROP TABLE IF EXISTS sys_user_role;
 
-CREATE TABLE sys_user_role
-(
+CREATE TABLE sys_user_role (
     `id`         BIGINT   NOT NULL PRIMARY KEY AUTO_INCREMENT COMMENT 'ID',
     `tenant_id`  BIGINT   NOT NULL DEFAULT 0 COMMENT '租户ID',
     `role_id`    BIGINT   NOT NULL DEFAULT 0 COMMENT '角色ID',
@@ -572,8 +555,7 @@ CREATE UNIQUE INDEX ux_sys_user_role__user_role ON sys_user_role (user_id, role_
 
 DROP TABLE IF EXISTS sys_entity_relation;
 
-CREATE TABLE sys_entity_relation
-(
+CREATE TABLE sys_entity_relation (
     `id`             BIGINT        NOT NULL PRIMARY KEY AUTO_INCREMENT COMMENT 'ID',
     `tenant_id`      BIGINT        NOT NULL DEFAULT 0 COMMENT '租户ID',
     `biz_type`       VARCHAR(100)  NOT NULL DEFAULT '' COMMENT '业务类型',
@@ -600,8 +582,7 @@ CREATE INDEX ix_sys_entity_relation__biz_id ON sys_entity_relation (biz_type, bi
 
 DROP TABLE IF EXISTS sys_login_session;
 
-CREATE TABLE sys_login_session
-(
+CREATE TABLE sys_login_session (
     `id`                   BIGINT        NOT NULL PRIMARY KEY AUTO_INCREMENT COMMENT 'ID',
     `tenant_id`            BIGINT        NOT NULL DEFAULT 0 COMMENT '租户ID',
     `user_id`              BIGINT        NOT NULL DEFAULT 0 COMMENT '用户ID',
@@ -648,8 +629,7 @@ CREATE INDEX ix_sys_login_session__client_id ON sys_login_session (client_id);
 
 DROP TABLE IF EXISTS sys_config;
 
-CREATE TABLE sys_config
-(
+CREATE TABLE sys_config (
     `id`                  BIGINT        NOT NULL PRIMARY KEY AUTO_INCREMENT COMMENT 'ID',
     `tenant_id`           BIGINT        NOT NULL DEFAULT 0 COMMENT '租户ID',
     `title`               VARCHAR(100)  NOT NULL DEFAULT '' COMMENT '标题',
@@ -685,8 +665,7 @@ CREATE INDEX ix_sys_config__group ON sys_config (config_group_type);
 
 DROP TABLE IF EXISTS sys_keyword;
 
-CREATE TABLE sys_keyword
-(
+CREATE TABLE sys_keyword (
     `id`         BIGINT       NOT NULL PRIMARY KEY AUTO_INCREMENT COMMENT 'ID',
     `tenant_id`  BIGINT       NOT NULL DEFAULT 0 COMMENT '租户ID',
     `content`    VARCHAR(100) NOT NULL DEFAULT '' COMMENT '关键字',
@@ -706,8 +685,7 @@ CREATE TABLE sys_keyword
 
 DROP TABLE IF EXISTS sys_lang;
 
-CREATE TABLE sys_lang
-(
+CREATE TABLE sys_lang (
     `id`          BIGINT       NOT NULL PRIMARY KEY AUTO_INCREMENT COMMENT 'ID',
     `code`        VARCHAR(50)  NOT NULL DEFAULT '' COMMENT '编号',
     `lang`        VARCHAR(50)  NOT NULL DEFAULT '' COMMENT '语言编码',
@@ -729,8 +707,7 @@ CREATE INDEX ix_sys_lang__code ON sys_lang (code);
 
 DROP TABLE IF EXISTS sys_tenant_lang;
 
-CREATE TABLE sys_tenant_lang
-(
+CREATE TABLE sys_tenant_lang (
     `id`         BIGINT   NOT NULL PRIMARY KEY AUTO_INCREMENT COMMENT 'ID',
     `tenant_id`  BIGINT   NOT NULL DEFAULT 0 COMMENT '租户ID',
     `lang_id`    BIGINT   NOT NULL DEFAULT 0 COMMENT '语言ID',
@@ -749,8 +726,7 @@ CREATE INDEX ix_sys_tenant_lang__lang_id ON sys_tenant_lang (lang_id);
 
 DROP TABLE IF EXISTS sys_label;
 
-CREATE TABLE sys_label
-(
+CREATE TABLE sys_label (
     `id`               BIGINT        NOT NULL PRIMARY KEY AUTO_INCREMENT COMMENT 'ID',
     `label_group_type` VARCHAR(100)  NOT NULL DEFAULT '' COMMENT '多语言分组',
     `code`             VARCHAR(255)  NOT NULL DEFAULT '' COMMENT '多语言标识',
@@ -787,8 +763,7 @@ CREATE INDEX ix_sys_label__code ON sys_label (code);
 
 DROP TABLE IF EXISTS sys_entity_label;
 
-CREATE TABLE sys_entity_label
-(
+CREATE TABLE sys_entity_label (
     `id`              BIGINT        NOT NULL PRIMARY KEY AUTO_INCREMENT COMMENT 'ID',
     `tenant_id`       BIGINT        NOT NULL DEFAULT 0 COMMENT '租户ID',
     `lang_id`         BIGINT        NOT NULL DEFAULT 0 COMMENT '语言ID',
@@ -821,8 +796,7 @@ CREATE INDEX ix_sys_entity_label__lang_id ON sys_entity_label (lang_id);
 
 DROP TABLE IF EXISTS sys_catalog;
 
-CREATE TABLE sys_catalog
-(
+CREATE TABLE sys_catalog (
     `id`          BIGINT       NOT NULL PRIMARY KEY AUTO_INCREMENT COMMENT 'ID',
     `tenant_id`   BIGINT       NOT NULL DEFAULT 0 COMMENT '租户ID',
     `biz_type`    VARCHAR(100) NOT NULL DEFAULT '' COMMENT '业务类型',
@@ -851,8 +825,7 @@ CREATE INDEX ix_sys_catalog__code ON sys_catalog (code);
 
 DROP TABLE IF EXISTS sys_catalog_relation;
 
-CREATE TABLE sys_catalog_relation
-(
+CREATE TABLE sys_catalog_relation (
     `id`            BIGINT        NOT NULL PRIMARY KEY AUTO_INCREMENT COMMENT 'ID',
     `tenant_id`     BIGINT        NOT NULL DEFAULT 0 COMMENT '租户ID',
     `biz_type`      VARCHAR(100)  NOT NULL DEFAULT '' COMMENT '业务类型',
@@ -880,8 +853,7 @@ CREATE INDEX ix_sys_catalog_relation__entity_id ON sys_catalog_relation (entity_
 
 DROP TABLE IF EXISTS sys_dict;
 
-CREATE TABLE sys_dict
-(
+CREATE TABLE sys_dict (
     `id`           BIGINT       NOT NULL PRIMARY KEY AUTO_INCREMENT COMMENT 'ID',
     `tenant_id`    BIGINT       NOT NULL DEFAULT 0 COMMENT '租户ID',
     `reference_id` BIGINT       NOT NULL DEFAULT 0 COMMENT '参考ID',
@@ -915,8 +887,7 @@ CREATE INDEX ix_sys_dict__reference_id ON sys_dict (reference_id);
 
 DROP TABLE IF EXISTS sys_dict_relation;
 
-CREATE TABLE sys_dict_relation
-(
+CREATE TABLE sys_dict_relation (
     `id`         BIGINT      NOT NULL PRIMARY KEY AUTO_INCREMENT COMMENT 'ID',
     `tenant_id`  BIGINT      NOT NULL DEFAULT 0 COMMENT '租户ID',
     `biz_type`   VARCHAR(50) NOT NULL DEFAULT '' COMMENT '业务类型',
@@ -938,8 +909,7 @@ CREATE INDEX ix_sys_dict_relation__biz_type ON sys_dict_relation (biz_type, biz_
 
 DROP TABLE IF EXISTS sys_dict_sequence;
 
-CREATE TABLE sys_dict_sequence
-(
+CREATE TABLE sys_dict_sequence (
     `id`         BIGINT      NOT NULL PRIMARY KEY AUTO_INCREMENT COMMENT 'ID',
     `tenant_id`  BIGINT      NOT NULL DEFAULT 0 COMMENT '租户ID',
     `biz_type`   VARCHAR(50) NOT NULL DEFAULT '' COMMENT '业务类型',
@@ -966,8 +936,7 @@ CREATE INDEX ix_sys_dict_sequence__biz_type ON sys_dict_sequence (biz_type, biz_
 
 DROP TABLE IF EXISTS sys_tag;
 
-CREATE TABLE sys_tag
-(
+CREATE TABLE sys_tag (
     `id`           BIGINT       NOT NULL PRIMARY KEY AUTO_INCREMENT COMMENT 'ID',
     `tenant_id`    BIGINT       NOT NULL DEFAULT 0 COMMENT '租户ID',
     `reference_id` BIGINT       NOT NULL DEFAULT 0 COMMENT '参考ID',
@@ -1001,8 +970,7 @@ CREATE INDEX ix_sys_tag__reference_id ON sys_tag (reference_id);
 
 DROP TABLE IF EXISTS sys_tag_relation;
 
-CREATE TABLE sys_tag_relation
-(
+CREATE TABLE sys_tag_relation (
     `id`         BIGINT      NOT NULL PRIMARY KEY AUTO_INCREMENT COMMENT 'ID',
     `tenant_id`  BIGINT      NOT NULL DEFAULT 0 COMMENT '租户ID',
     `biz_type`   VARCHAR(50) NOT NULL DEFAULT '' COMMENT '业务类型',
@@ -1024,8 +992,7 @@ CREATE INDEX ix_sys_tag_relation__biz_type ON sys_tag_relation (biz_type, biz_id
 
 DROP TABLE IF EXISTS sys_tag_sequence;
 
-CREATE TABLE sys_tag_sequence
-(
+CREATE TABLE sys_tag_sequence (
     `id`         BIGINT      NOT NULL PRIMARY KEY AUTO_INCREMENT COMMENT 'ID',
     `tenant_id`  BIGINT      NOT NULL DEFAULT 0 COMMENT '租户ID',
     `biz_type`   VARCHAR(50) NOT NULL DEFAULT '' COMMENT '业务类型',
@@ -1052,8 +1019,7 @@ CREATE INDEX ix_sys_tag_sequence__biz_type ON sys_tag_sequence (biz_type, biz_id
 
 DROP TABLE IF EXISTS sys_attachment;
 
-CREATE TABLE sys_attachment
-(
+CREATE TABLE sys_attachment (
     `id`                BIGINT        NOT NULL PRIMARY KEY AUTO_INCREMENT COMMENT 'ID',
     `tenant_id`         BIGINT        NOT NULL DEFAULT 0 COMMENT '租户ID',
     `biz_type`          VARCHAR(50)   NOT NULL DEFAULT '' COMMENT '业务类型',
@@ -1085,8 +1051,7 @@ CREATE INDEX ix_sys_attachment__biz_type ON sys_attachment (biz_type);
 
 DROP TABLE IF EXISTS sys_attachment_relation;
 
-CREATE TABLE sys_attachment_relation
-(
+CREATE TABLE sys_attachment_relation (
     `id`            BIGINT      NOT NULL PRIMARY KEY AUTO_INCREMENT COMMENT 'ID',
     `tenant_id`     BIGINT      NOT NULL DEFAULT 0 COMMENT '租户ID',
     `attachment_id` BIGINT      NOT NULL DEFAULT 0 COMMENT '附件ID',
@@ -1108,8 +1073,7 @@ CREATE INDEX ix_sys_attachment_relation__biz_type ON sys_attachment_relation (bi
 
 DROP TABLE IF EXISTS sys_url_log;
 
-CREATE TABLE sys_url_log
-(
+CREATE TABLE sys_url_log (
     `id`         BIGINT       NOT NULL PRIMARY KEY AUTO_INCREMENT COMMENT 'ID',
     `path`       VARCHAR(250) NULL COMMENT '路径',
     `start_time` DATETIME     NULL COMMENT '开始时间',
@@ -1129,8 +1093,7 @@ CREATE INDEX ix_sys_url_log__path ON sys_url_log (path);
 
 DROP TABLE IF EXISTS sys_login_log;
 
-CREATE TABLE sys_login_log
-(
+CREATE TABLE sys_login_log (
     `id`             BIGINT        NOT NULL PRIMARY KEY AUTO_INCREMENT COMMENT 'ID',
     `tenant_id`      BIGINT        NOT NULL DEFAULT 0 COMMENT '租户ID',
     `biz_type`       VARCHAR(50)   NOT NULL DEFAULT '' COMMENT '业务类型',
@@ -1158,8 +1121,7 @@ CREATE INDEX ix_sys_login_log__biz_type ON sys_login_log (biz_type, biz_id);
 
 DROP TABLE IF EXISTS sys_operation_log;
 
-CREATE TABLE sys_operation_log
-(
+CREATE TABLE sys_operation_log (
     `id`              BIGINT       NOT NULL PRIMARY KEY AUTO_INCREMENT COMMENT 'ID',
     `tenant_id`       BIGINT       NOT NULL DEFAULT 0 COMMENT '租户ID',
     `biz_type`        VARCHAR(50)  NOT NULL DEFAULT '' COMMENT '业务类型',
@@ -1193,8 +1155,7 @@ CREATE INDEX ix_sys_operation_log__request_id ON sys_operation_log (request_id);
 
 DROP TABLE IF EXISTS sys_application_log;
 
-CREATE TABLE sys_application_log
-(
+CREATE TABLE sys_application_log (
     `id`          BIGINT       NOT NULL PRIMARY KEY AUTO_INCREMENT COMMENT 'ID',
     `tenant_id`   BIGINT       NOT NULL DEFAULT 0 COMMENT '租户ID',
     `class_name`  VARCHAR(250) NULL COMMENT '类名',
@@ -1216,8 +1177,7 @@ CREATE INDEX ix_sys_application_log__tenant_id ON sys_application_log (tenant_id
 
 DROP TABLE IF EXISTS sys_captcha_log;
 
-CREATE TABLE sys_captcha_log
-(
+CREATE TABLE sys_captcha_log (
     `id`                  BIGINT       NOT NULL PRIMARY KEY AUTO_INCREMENT COMMENT 'ID',
     `tenant_id`           BIGINT       NOT NULL DEFAULT 0 COMMENT '租户ID',
     `captcha_type`        VARCHAR(50)  NOT NULL DEFAULT '' COMMENT '验证码类型',
@@ -1240,8 +1200,7 @@ CREATE INDEX ix_sys_captcha_log__tenant_id ON sys_captcha_log (tenant_id);
 
 DROP TABLE IF EXISTS sys_search_log;
 
-CREATE TABLE sys_search_log
-(
+CREATE TABLE sys_search_log (
     `id`         BIGINT       NOT NULL PRIMARY KEY AUTO_INCREMENT COMMENT 'ID',
     `tenant_id`  BIGINT       NOT NULL DEFAULT 0 COMMENT '租户ID',
     `user_id`    BIGINT       NOT NULL DEFAULT 0 COMMENT '用户ID',
@@ -1261,8 +1220,7 @@ CREATE INDEX ix_sys_search_log__user_id ON sys_search_log (user_id);
 
 DROP TABLE IF EXISTS sys_message_channel;
 
-CREATE TABLE sys_message_channel
-(
+CREATE TABLE sys_message_channel (
     `id`            BIGINT       NOT NULL PRIMARY KEY AUTO_INCREMENT COMMENT 'ID',
     `tenant_id`     BIGINT       NOT NULL DEFAULT 0 COMMENT '租户ID',
     `code`          VARCHAR(150) NOT NULL DEFAULT '' COMMENT '编号',
@@ -1289,8 +1247,7 @@ CREATE INDEX ix_sys_message_channel__tenant_id ON sys_message_channel (tenant_id
 
 DROP TABLE IF EXISTS sys_message_type;
 
-CREATE TABLE sys_message_type
-(
+CREATE TABLE sys_message_type (
     `id`          BIGINT       NOT NULL PRIMARY KEY AUTO_INCREMENT COMMENT 'ID',
     `tenant_id`   BIGINT       NOT NULL DEFAULT 0 COMMENT '租户ID',
     `code`        VARCHAR(150) NOT NULL DEFAULT '' COMMENT '编号',
@@ -1316,8 +1273,7 @@ CREATE INDEX ix_sys_message_type__tenant_id ON sys_message_type (tenant_id);
 
 DROP TABLE IF EXISTS sys_message_template;
 
-CREATE TABLE sys_message_template
-(
+CREATE TABLE sys_message_template (
     `id`              BIGINT       NOT NULL PRIMARY KEY AUTO_INCREMENT COMMENT 'ID',
     `tenant_id`       BIGINT       NOT NULL DEFAULT 0 COMMENT '租户ID',
     `message_channel` VARCHAR(100) NOT NULL DEFAULT '' COMMENT '消息通道',
@@ -1342,8 +1298,7 @@ CREATE INDEX ix_sys_message_template__tenant_id ON sys_message_template (tenant_
 
 DROP TABLE IF EXISTS sys_message;
 
-CREATE TABLE sys_message
-(
+CREATE TABLE sys_message (
     `id`                   BIGINT       NOT NULL PRIMARY KEY AUTO_INCREMENT COMMENT 'ID',
     `tenant_id`            BIGINT       NOT NULL DEFAULT 0 COMMENT '租户ID',
     `message_type`         VARCHAR(100) NOT NULL DEFAULT '' COMMENT '消息类型',
@@ -1374,8 +1329,7 @@ CREATE INDEX ix_sys_message__message_type ON sys_message (message_type);
 
 DROP TABLE IF EXISTS sys_message_user;
 
-CREATE TABLE sys_message_user
-(
+CREATE TABLE sys_message_user (
     `id`                  BIGINT       NOT NULL PRIMARY KEY AUTO_INCREMENT COMMENT 'ID',
     `tenant_id`           BIGINT       NOT NULL DEFAULT 0 COMMENT '租户ID',
     `biz_type`            VARCHAR(100) NOT NULL DEFAULT '' COMMENT '业务类型',
@@ -1409,8 +1363,7 @@ CREATE INDEX ix_sys_message_user__user_id ON sys_message_user (user_id);
 
 DROP TABLE IF EXISTS sys_message_content;
 
-CREATE TABLE sys_message_content
-(
+CREATE TABLE sys_message_content (
     `id`              BIGINT       NOT NULL PRIMARY KEY AUTO_INCREMENT COMMENT 'ID',
     `tenant_id`       BIGINT       NOT NULL DEFAULT 0 COMMENT '租户ID',
     `message_channel` VARCHAR(100) NOT NULL DEFAULT '' COMMENT '消息通道',
@@ -1440,8 +1393,7 @@ CREATE INDEX ix_sys_message_content__message_id ON sys_message_content (message_
 
 DROP TABLE IF EXISTS sys_message_history;
 
-CREATE TABLE sys_message_history
-(
+CREATE TABLE sys_message_history (
     `id`         BIGINT       NOT NULL PRIMARY KEY AUTO_INCREMENT COMMENT 'ID',
     `tenant_id`  BIGINT       NOT NULL DEFAULT 0 COMMENT '租户ID',
     `biz_type`   VARCHAR(100) NOT NULL DEFAULT '' COMMENT '业务类型',
@@ -1465,8 +1417,7 @@ CREATE INDEX ix_sys_message_history__user_id ON sys_message_history (user_id);
 
 DROP TABLE IF EXISTS sys_notice;
 
-CREATE TABLE sys_notice
-(
+CREATE TABLE sys_notice (
     `id`             BIGINT       NOT NULL PRIMARY KEY AUTO_INCREMENT COMMENT 'ID',
     `tenant_id`      BIGINT       NOT NULL DEFAULT 0 COMMENT '租户ID',
     `subject`        VARCHAR(100) NOT NULL DEFAULT '' COMMENT '通知标题',
@@ -1498,8 +1449,7 @@ CREATE INDEX ix_sys_notice__recipient_id ON sys_notice (recipient_id, read_ind);
 
 DROP TABLE IF EXISTS sys_banner;
 
-CREATE TABLE sys_banner
-(
+CREATE TABLE sys_banner (
     `id`                BIGINT       NOT NULL PRIMARY KEY AUTO_INCREMENT COMMENT 'ID',
     `tenant_id`         BIGINT       NOT NULL DEFAULT 0 COMMENT '租户ID',
     `title`             VARCHAR(150) NOT NULL DEFAULT '' COMMENT '标题',
@@ -1530,8 +1480,7 @@ CREATE INDEX ix_sys_banner__tenant_id ON sys_banner (tenant_id);
 
 DROP TABLE IF EXISTS sys_announcement;
 
-CREATE TABLE sys_announcement
-(
+CREATE TABLE sys_announcement (
     `id`                BIGINT       NOT NULL PRIMARY KEY AUTO_INCREMENT COMMENT 'ID',
     `tenant_id`         BIGINT       NOT NULL DEFAULT 0 COMMENT '租户ID',
     `title`             VARCHAR(150) NOT NULL DEFAULT '' COMMENT '标题',
@@ -1559,8 +1508,7 @@ CREATE INDEX ix_sys_announcement__tenant_id ON sys_announcement (tenant_id);
 
 DROP TABLE IF EXISTS sys_link;
 
-CREATE TABLE sys_link
-(
+CREATE TABLE sys_link (
     `id`          BIGINT        NOT NULL PRIMARY KEY AUTO_INCREMENT COMMENT 'ID',
     `tenant_id`   BIGINT        NOT NULL DEFAULT 0 COMMENT '租户ID',
     `title`       VARCHAR(150)  NOT NULL DEFAULT '' COMMENT '标题',
@@ -1588,8 +1536,7 @@ CREATE INDEX ix_sys_link__tenant_id ON sys_link (tenant_id);
 
 DROP TABLE IF EXISTS sys_region;
 
-CREATE TABLE sys_region
-(
+CREATE TABLE sys_region (
     `id`                 BIGINT       NOT NULL PRIMARY KEY AUTO_INCREMENT COMMENT 'ID',
     `parent_id`          BIGINT       NOT NULL DEFAULT 0 COMMENT '上级区域ID',
     `type`               VARCHAR(150) NOT NULL DEFAULT '' COMMENT '行政区划类型',
@@ -1616,8 +1563,7 @@ CREATE INDEX ix_sys_region__code ON sys_region (code);
 
 DROP TABLE IF EXISTS sys_region_relation;
 
-CREATE TABLE sys_region_relation
-(
+CREATE TABLE sys_region_relation (
     `id`         BIGINT      NOT NULL PRIMARY KEY AUTO_INCREMENT COMMENT 'ID',
     `tenant_id`  BIGINT      NOT NULL DEFAULT 0 COMMENT '租户ID',
     `region_id`  BIGINT      NOT NULL DEFAULT 0 COMMENT '地址ID',
@@ -1639,8 +1585,7 @@ CREATE INDEX ix_sys_region_relation__biz ON sys_region_relation (biz_type, biz_i
 
 DROP TABLE IF EXISTS sys_address;
 
-CREATE TABLE sys_address
-(
+CREATE TABLE sys_address (
     `id`          BIGINT       NOT NULL PRIMARY KEY AUTO_INCREMENT COMMENT 'ID',
     `tenant_id`   BIGINT       NOT NULL DEFAULT 0 COMMENT '租户ID',
     `biz_type`    VARCHAR(50)  NOT NULL DEFAULT '' COMMENT '业务类型',
@@ -1678,8 +1623,7 @@ CREATE INDEX sys_address__county_id ON sys_address (county_id);
 
 DROP TABLE IF EXISTS sys_address_relation;
 
-CREATE TABLE sys_address_relation
-(
+CREATE TABLE sys_address_relation (
     `id`         BIGINT      NOT NULL PRIMARY KEY AUTO_INCREMENT COMMENT 'ID',
     `tenant_id`  BIGINT      NOT NULL DEFAULT 0 COMMENT '租户ID',
     `address_id` BIGINT      NOT NULL DEFAULT 0 COMMENT '地址ID',
@@ -1705,8 +1649,7 @@ CREATE INDEX ix_sys_address_relation__biz ON sys_address_relation (biz_type, biz
 
 DROP TABLE IF EXISTS sys_job;
 
-CREATE TABLE sys_job
-(
+CREATE TABLE sys_job (
     `id`          BIGINT        NOT NULL PRIMARY KEY AUTO_INCREMENT COMMENT 'ID',
     `code`        VARCHAR(150)  NOT NULL DEFAULT '' COMMENT '编号',
     `classname`   VARCHAR(255)  NOT NULL DEFAULT '' COMMENT '任务类名',
@@ -1739,8 +1682,7 @@ CREATE TABLE sys_job
 
 DROP TABLE IF EXISTS sys_client;
 
-CREATE TABLE sys_client
-(
+CREATE TABLE sys_client (
     `id`                            BIGINT        NOT NULL PRIMARY KEY AUTO_INCREMENT COMMENT 'ID',
     `client_id`                     VARCHAR(150)  NOT NULL DEFAULT '' COMMENT 'Client ID',
     `client_id_issued_at`           DATETIME      NULL COMMENT '客户端ID签发时间',
@@ -1774,8 +1716,7 @@ CREATE INDEX ix_sys_client__client_id ON sys_client (client_id);
 
 DROP TABLE IF EXISTS sys_authorization;
 
-CREATE TABLE sys_authorization
-(
+CREATE TABLE sys_authorization (
     `id`                            BIGINT        NOT NULL PRIMARY KEY AUTO_INCREMENT COMMENT 'ID',
     `tenant_id`                     BIGINT        NOT NULL DEFAULT 0 COMMENT '租户ID',
     `uid`                           VARCHAR(200)  NOT NULL DEFAULT '' COMMENT 'UUID',
@@ -1827,8 +1768,7 @@ CREATE INDEX ix_sys_authorization__refresh_token_value ON sys_authorization (ref
 
 DROP TABLE IF EXISTS sys_authorization_consent;
 
-CREATE TABLE sys_authorization_consent
-(
+CREATE TABLE sys_authorization_consent (
     `id`             BIGINT        NOT NULL PRIMARY KEY AUTO_INCREMENT COMMENT 'ID',
     `tenant_id`      BIGINT        NOT NULL DEFAULT 0 COMMENT '租户ID',
     `uid`            VARCHAR(100)  NOT NULL DEFAULT '' COMMENT 'UUID',
@@ -1857,8 +1797,7 @@ CREATE INDEX ix_sys_authorization_consent ON sys_authorization_consent (client_i
 
 DROP TABLE IF EXISTS sys_chat_session;
 
-CREATE TABLE sys_chat_session
-(
+CREATE TABLE sys_chat_session (
     `id`                   BIGINT       NOT NULL PRIMARY KEY AUTO_INCREMENT COMMENT 'ID',
     `tenant_id`            BIGINT       NOT NULL DEFAULT 0 COMMENT '租户ID',
     `biz_type`             VARCHAR(50)  NOT NULL DEFAULT '' COMMENT '业务类型',
@@ -1892,8 +1831,7 @@ CREATE INDEX ix_sys_chat_session__session_id ON sys_chat_session (session_id);
 
 DROP TABLE IF EXISTS sys_chat_entity_session;
 
-CREATE TABLE sys_chat_entity_session
-(
+CREATE TABLE sys_chat_entity_session (
     `id`                   BIGINT   NOT NULL PRIMARY KEY AUTO_INCREMENT COMMENT 'ID',
     `tenant_id`            BIGINT   NOT NULL DEFAULT 0 COMMENT '租户ID',
     `user_id`              BIGINT   NOT NULL DEFAULT 0 COMMENT '用户ID',
@@ -1929,8 +1867,7 @@ CREATE INDEX ix_sys_chat_entity_session__clear ON sys_chat_entity_session (clear
 
 DROP TABLE IF EXISTS sys_chat_message;
 
-CREATE TABLE sys_chat_message
-(
+CREATE TABLE sys_chat_message (
     `id`                   BIGINT       NOT NULL PRIMARY KEY AUTO_INCREMENT COMMENT 'ID',
     `tenant_id`            BIGINT       NOT NULL DEFAULT 0 COMMENT '租户ID',
     `biz_id`               BIGINT       NOT NULL DEFAULT 0 COMMENT '业务ID',
@@ -1964,8 +1901,7 @@ CREATE INDEX ix_sys_chat_message__biz_id ON sys_chat_message (biz_id);
 
 DROP TABLE IF EXISTS sys_chat_message_content;
 
-CREATE TABLE sys_chat_message_content
-(
+CREATE TABLE sys_chat_message_content (
     `id`              BIGINT   NOT NULL PRIMARY KEY AUTO_INCREMENT COMMENT 'ID',
     `tenant_id`       BIGINT   NOT NULL DEFAULT 0 COMMENT '租户ID',
     `chat_session_id` BIGINT   NOT NULL DEFAULT 0 COMMENT '互动会话ID',
@@ -1994,8 +1930,7 @@ CREATE INDEX ix_sys_chat_message_content__chat_message_id ON sys_chat_message_co
 
 DROP TABLE IF EXISTS sys_chat_entity_message;
 
-CREATE TABLE sys_chat_entity_message
-(
+CREATE TABLE sys_chat_entity_message (
     `id`              BIGINT   NOT NULL PRIMARY KEY AUTO_INCREMENT COMMENT 'ID',
     `tenant_id`       BIGINT   NOT NULL DEFAULT 0 COMMENT '租户ID',
     `chat_session_id` BIGINT   NOT NULL DEFAULT 0 COMMENT '互动会话ID',
@@ -2022,15 +1957,13 @@ CREATE INDEX ix_sys_chat_entity_message__user_id ON sys_chat_entity_message (use
 -- =====================================================================================================================
 -- AI
 -- =====================================================================================================================
-
 --
 -- 模型
 --
 
 DROP TABLE IF EXISTS sys_ai_model;
 
-CREATE TABLE sys_ai_model
-(
+CREATE TABLE sys_ai_model (
     `id`               BIGINT       NOT NULL PRIMARY KEY AUTO_INCREMENT COMMENT 'ID',
     `tenant_id`        BIGINT       NOT NULL DEFAULT 0 COMMENT '租户ID',
     `code`             VARCHAR(150) NOT NULL DEFAULT '' COMMENT '编号',
@@ -2046,12 +1979,12 @@ CREATE TABLE sys_ai_model
     `status`           SMALLINT     NOT NULL DEFAULT 1 COMMENT '状态',
     `version`          BIGINT       NOT NULL DEFAULT 0 COMMENT '版本号',
     `active`           SMALLINT     NOT NULL DEFAULT 1 COMMENT '启用状态',
-    `created_by`       BIGINT       NOT NULL DEFAULT 0 COMMENT '创建人',
-    `created_at`       DATETIME     NOT NULL DEFAULT NOW() COMMENT '创建时间',
-    `updated_by`       BIGINT       NOT NULL DEFAULT 0 COMMENT '修改人',
-    `updated_at`       DATETIME     NOT NULL DEFAULT NOW() COMMENT '修改时间',
-    `deleted_by`       BIGINT       NOT NULL DEFAULT 0 COMMENT '删除人',
-    `deleted_at`       DATETIME     NULL COMMENT '删除时间'
+    created_by         BIGINT       NOT NULL DEFAULT 0 COMMENT '创建人',
+    created_at         DATETIME     NOT NULL DEFAULT NOW() COMMENT '创建时间',
+    updated_by         BIGINT       NOT NULL DEFAULT 0 COMMENT '修改人',
+    updated_at         DATETIME     NOT NULL DEFAULT NOW() COMMENT '修改时间',
+    deleted_by         BIGINT       NOT NULL DEFAULT 0 COMMENT '删除人',
+    deleted_at         DATETIME     NULL COMMENT '删除时间'
 ) COMMENT '模型';
 
 CREATE INDEX ix_sys_ai_model__tenant_id ON sys_ai_model (tenant_id);
@@ -2063,28 +1996,25 @@ CREATE INDEX ix_sys_ai_model__biz_type ON sys_ai_model (code);
 
 DROP TABLE IF EXISTS sys_ai_mcp_server;
 
-CREATE TABLE sys_ai_mcp_server
-(
+CREATE TABLE sys_ai_mcp_server (
     `id`          BIGINT       NOT NULL PRIMARY KEY AUTO_INCREMENT COMMENT 'ID',
     `tenant_id`   BIGINT       NOT NULL DEFAULT 0 COMMENT '租户ID',
     `code`        VARCHAR(150) NOT NULL DEFAULT '' COMMENT '编号',
     `title`       VARCHAR(150) NOT NULL DEFAULT '' COMMENT '标题',
     `protocol`    VARCHAR(150) NOT NULL DEFAULT '' COMMENT '协议',
     `url`         VARCHAR(255) NOT NULL DEFAULT '' COMMENT '服务地址',
-    `headers`     TEXT         NULL     DEFAULT NULL COMMENT '请求头（JSON 对象）',
-    `command`     VARCHAR(255) NOT NULL DEFAULT '' COMMENT '启动命令（仅 stdio）',
-    `args`        TEXT         NULL     DEFAULT NULL COMMENT '命令参数（JSON 数组，仅 stdio）',
-    `env`         TEXT         NULL     DEFAULT NULL COMMENT '环境变量（JSON 对象，仅 stdio）',
+    `headers`     TEXT         NULL     DEFAULT NULL COMMENT '请求头',
+    `args`        TEXT         NULL     DEFAULT NULL COMMENT '参数',
     `description` VARCHAR(255) NOT NULL DEFAULT '' COMMENT '备注说明',
     `status`      SMALLINT     NOT NULL DEFAULT 1 COMMENT '状态',
     `version`     BIGINT       NOT NULL DEFAULT 0 COMMENT '版本号',
     `active`      SMALLINT     NOT NULL DEFAULT 1 COMMENT '启用状态',
-    `created_by`  BIGINT       NOT NULL DEFAULT 0 COMMENT '创建人',
-    `created_at`  DATETIME     NOT NULL DEFAULT NOW() COMMENT '创建时间',
-    `updated_by`  BIGINT       NOT NULL DEFAULT 0 COMMENT '修改人',
-    `updated_at`  DATETIME     NOT NULL DEFAULT NOW() COMMENT '修改时间',
-    `deleted_by`  BIGINT       NOT NULL DEFAULT 0 COMMENT '删除人',
-    `deleted_at`  DATETIME     NULL COMMENT '删除时间'
+    created_by    BIGINT       NOT NULL DEFAULT 0 COMMENT '创建人',
+    created_at    DATETIME     NOT NULL DEFAULT NOW() COMMENT '创建时间',
+    updated_by    BIGINT       NOT NULL DEFAULT 0 COMMENT '修改人',
+    updated_at    DATETIME     NOT NULL DEFAULT NOW() COMMENT '修改时间',
+    deleted_by    BIGINT       NOT NULL DEFAULT 0 COMMENT '删除人',
+    deleted_at    DATETIME     NULL COMMENT '删除时间'
 ) COMMENT 'MCP Server';
 
 CREATE INDEX ix_sys_ai_mcp_server__tenant_id ON sys_ai_mcp_server (tenant_id);
@@ -2096,8 +2026,7 @@ CREATE INDEX ix_sys_ai_mcp_server__biz_type ON sys_ai_mcp_server (code);
 
 DROP TABLE IF EXISTS sys_ai_tool;
 
-CREATE TABLE sys_ai_tool
-(
+CREATE TABLE sys_ai_tool (
     `id`          BIGINT       NOT NULL PRIMARY KEY AUTO_INCREMENT COMMENT 'ID',
     `tenant_id`   BIGINT       NOT NULL DEFAULT 0 COMMENT '租户ID',
     `code`        VARCHAR(150) NOT NULL DEFAULT '' COMMENT '编号',
@@ -2107,12 +2036,12 @@ CREATE TABLE sys_ai_tool
     `status`      SMALLINT     NOT NULL DEFAULT 1 COMMENT '状态',
     `version`     BIGINT       NOT NULL DEFAULT 0 COMMENT '版本号',
     `active`      SMALLINT     NOT NULL DEFAULT 1 COMMENT '启用状态',
-    `created_by`  BIGINT       NOT NULL DEFAULT 0 COMMENT '创建人',
-    `created_at`  DATETIME     NOT NULL DEFAULT NOW() COMMENT '创建时间',
-    `updated_by`  BIGINT       NOT NULL DEFAULT 0 COMMENT '修改人',
-    `updated_at`  DATETIME     NOT NULL DEFAULT NOW() COMMENT '修改时间',
-    `deleted_by`  BIGINT       NOT NULL DEFAULT 0 COMMENT '删除人',
-    `deleted_at`  DATETIME     NULL COMMENT '删除时间'
+    created_by    BIGINT       NOT NULL DEFAULT 0 COMMENT '创建人',
+    created_at    DATETIME     NOT NULL DEFAULT NOW() COMMENT '创建时间',
+    updated_by    BIGINT       NOT NULL DEFAULT 0 COMMENT '修改人',
+    updated_at    DATETIME     NOT NULL DEFAULT NOW() COMMENT '修改时间',
+    deleted_by    BIGINT       NOT NULL DEFAULT 0 COMMENT '删除人',
+    deleted_at    DATETIME     NULL COMMENT '删除时间'
 ) COMMENT '工具';
 
 CREATE INDEX ix_sys_ai_tool__tenant_id ON sys_ai_tool (tenant_id);
@@ -2124,59 +2053,57 @@ CREATE INDEX ix_sys_ai_tool__biz_type ON sys_ai_tool (code);
 
 DROP TABLE IF EXISTS sys_ai_agent;
 
-CREATE TABLE sys_ai_agent
-(
+CREATE TABLE sys_ai_agent (
     `id`            BIGINT        NOT NULL PRIMARY KEY AUTO_INCREMENT COMMENT 'ID',
     `tenant_id`     BIGINT        NOT NULL DEFAULT 0 COMMENT '租户ID',
     `code`          VARCHAR(150)  NOT NULL DEFAULT '' COMMENT '编号',
     `title`         VARCHAR(150)  NOT NULL DEFAULT '' COMMENT '标题',
-    `details`       VARCHAR(255)  NOT NULL DEFAULT '' COMMENT '描述',
-    `greeting`      VARCHAR(255)  NOT NULL DEFAULT '' COMMENT '问候语',
+    `details`       TEXT          NULL COMMENT '详情',
+    `greeting`      VARCHAR(255)  NOT NULL DEFAULT '问候语',
     `prompt`        TEXT          NULL COMMENT '提示词',
     `role_prompt`   TEXT          NULL COMMENT '角色提示词',
     `system_prompt` TEXT          NULL COMMENT '系统提示词',
     `temperature`   NUMERIC(3, 2) NOT NULL DEFAULT 0.7 COMMENT '温度',
-    `description`   VARCHAR(255)  NOT NULL DEFAULT '' COMMENT '备注说明',
+    `description`   VARCHAR(255)  NOT NULL DEFAULT '' COMMENT '描述',
     `status`        SMALLINT      NOT NULL DEFAULT 1 COMMENT '状态',
     `version`       BIGINT        NOT NULL DEFAULT 0 COMMENT '版本号',
     `active`        SMALLINT      NOT NULL DEFAULT 1 COMMENT '启用状态',
-    `created_by`    BIGINT        NOT NULL DEFAULT 0 COMMENT '创建人',
-    `created_at`    DATETIME      NOT NULL DEFAULT NOW() COMMENT '创建时间',
-    `updated_by`    BIGINT        NOT NULL DEFAULT 0 COMMENT '修改人',
-    `updated_at`    DATETIME      NOT NULL DEFAULT NOW() COMMENT '修改时间',
-    `deleted_by`    BIGINT        NOT NULL DEFAULT 0 COMMENT '删除人',
-    `deleted_at`    DATETIME      NULL COMMENT '删除时间'
+    created_by      BIGINT        NOT NULL DEFAULT 0 COMMENT '创建人',
+    created_at      DATETIME      NOT NULL DEFAULT NOW() COMMENT '创建时间',
+    updated_by      BIGINT        NOT NULL DEFAULT 0 COMMENT '修改人',
+    updated_at      DATETIME      NOT NULL DEFAULT NOW() COMMENT '修改时间',
+    deleted_by      BIGINT        NOT NULL DEFAULT 0 COMMENT '删除人',
+    deleted_at      DATETIME      NULL COMMENT '删除时间'
 ) COMMENT '智能体';
 
 CREATE INDEX ix_sys_ai_agent__tenant_id ON sys_ai_agent (tenant_id);
 CREATE INDEX ix_sys_ai_agent__biz_type ON sys_ai_agent (code);
 
 --
--- AI关联表
+-- 智能体关联表
 --
 
-DROP TABLE IF EXISTS sys_ai_relation;
+DROP TABLE IF EXISTS sys_ai_agent_relation;
 
-CREATE TABLE sys_ai_relation
-(
-    `id`         BIGINT       NOT NULL PRIMARY KEY AUTO_INCREMENT COMMENT 'ID',
-    `tenant_id`  BIGINT       NOT NULL DEFAULT 0 COMMENT '租户ID',
-    `entity_id`  BIGINT       NOT NULL DEFAULT 0 COMMENT '实体ID',
-    `biz_type`   VARCHAR(100) NOT NULL DEFAULT '' COMMENT '业务类型',
-    `biz_id`     BIGINT       NOT NULL DEFAULT 0 COMMENT '业务ID',
-    `version`    BIGINT       NOT NULL DEFAULT 0 COMMENT '版本号',
-    `active`     SMALLINT     NOT NULL DEFAULT 1 COMMENT '启用状态',
-    `created_by` BIGINT       NOT NULL DEFAULT 0 COMMENT '创建人',
-    `created_at` DATETIME     NOT NULL DEFAULT NOW() COMMENT '创建时间',
-    `updated_by` BIGINT       NOT NULL DEFAULT 0 COMMENT '修改人',
-    `updated_at` DATETIME     NOT NULL DEFAULT NOW() COMMENT '修改时间',
-    `deleted_by` BIGINT       NOT NULL DEFAULT 0 COMMENT '删除人',
-    `deleted_at` DATETIME     NULL COMMENT '删除时间'
-) COMMENT 'AI关联表';
+CREATE TABLE sys_ai_agent_relation (
+    `id`        BIGINT       NOT NULL PRIMARY KEY AUTO_INCREMENT COMMENT 'ID',
+    `tenant_id` BIGINT       NOT NULL DEFAULT 0 COMMENT '租户ID',
+    `entity_id` BIGINT       NOT NULL DEFAULT 0 COMMENT '实体ID',
+    `biz_type`  VARCHAR(100) NOT NULL DEFAULT '' COMMENT '业务类型',
+    `biz_id`    BIGINT       NOT NULL DEFAULT 0 COMMENT '业务ID',
+    `version`   BIGINT       NOT NULL DEFAULT 0 COMMENT '版本号',
+    `active`    SMALLINT     NOT NULL DEFAULT 1 COMMENT '启用状态',
+    created_by  BIGINT       NOT NULL DEFAULT 0 COMMENT '创建人',
+    created_at  DATETIME     NOT NULL DEFAULT NOW() COMMENT '创建时间',
+    updated_by  BIGINT       NOT NULL DEFAULT 0 COMMENT '修改人',
+    updated_at  DATETIME     NOT NULL DEFAULT NOW() COMMENT '修改时间',
+    deleted_by  BIGINT       NOT NULL DEFAULT 0 COMMENT '删除人',
+    deleted_at  DATETIME     NULL COMMENT '删除时间'
+) COMMENT '智能体关联表';
 
-CREATE INDEX ix_sys_ai_relation__tenant_id ON sys_ai_relation (tenant_id);
-CREATE INDEX ix_sys_ai_relation__agent_id ON sys_ai_relation (entity_id);
-CREATE INDEX ix_sys_ai_relation__biz ON sys_ai_relation (biz_type, biz_id);
+CREATE INDEX ix_sys_ai_agent_relation__tenant_id ON sys_ai_agent_relation (tenant_id);
+CREATE INDEX ix_sys_ai_agent_relation__agent_id ON sys_ai_agent_relation (entity_id);
+CREATE INDEX ix_sys_ai_agent_relation__biz ON sys_ai_agent_relation (biz_type, biz_id);
 
 --
 -- 知识库
@@ -2184,69 +2111,63 @@ CREATE INDEX ix_sys_ai_relation__biz ON sys_ai_relation (biz_type, biz_id);
 
 DROP TABLE IF EXISTS sys_ai_kb;
 
-CREATE TABLE sys_ai_kb
-(
-    `id`                   BIGINT         NOT NULL PRIMARY KEY AUTO_INCREMENT COMMENT 'ID',
-    `tenant_id`            BIGINT         NOT NULL DEFAULT 0 COMMENT '租户ID',
-    `code`                 VARCHAR(150)   NOT NULL DEFAULT '' COMMENT '编号',
-    `title`                VARCHAR(150)   NOT NULL DEFAULT '' COMMENT '标题',
-    `details`              VARCHAR(255)   NOT NULL DEFAULT '' COMMENT '描述',
-    `description`          VARCHAR(255)   NOT NULL DEFAULT '' COMMENT '备注说明',
-    `collection_name`      VARCHAR(255)   NOT NULL DEFAULT '' COMMENT '向量集合名称',
-    `top_k`                INT            NOT NULL DEFAULT 0 COMMENT '单次召回数量',
-    `similarity_threshold` DECIMAL(10, 2) NOT NULL DEFAULT 0 COMMENT '相似度阈值',
-    `chunk_size`           DECIMAL(10, 2) NOT NULL DEFAULT 1024 COMMENT '分片大小',
-    `chunk_overlap`        DECIMAL(10, 2) NOT NULL DEFAULT 256 COMMENT '分片重叠',
-    `metadata`             TEXT           NULL COMMENT '元数据',
-    `status`               SMALLINT       NOT NULL DEFAULT 1 COMMENT '状态',
-    `version`              BIGINT         NOT NULL DEFAULT 0 COMMENT '版本号',
-    `active`               SMALLINT       NOT NULL DEFAULT 1 COMMENT '启用状态',
-    `created_by`           BIGINT         NOT NULL DEFAULT 0 COMMENT '创建人',
-    `created_at`           DATETIME       NOT NULL DEFAULT NOW() COMMENT '创建时间',
-    `updated_by`           BIGINT         NOT NULL DEFAULT 0 COMMENT '修改人',
-    `updated_at`           DATETIME       NOT NULL DEFAULT NOW() COMMENT '修改时间',
-    `deleted_by`           BIGINT         NOT NULL DEFAULT 0 COMMENT '删除人',
-    `deleted_at`           DATETIME       NULL COMMENT '删除时间'
+CREATE TABLE sys_ai_kb (
+    `id`                   BIGINT AUTO_INCREMENT NOT NULL PRIMARY KEY COMMENT 'ID',
+    `tenant_id`            BIGINT                NOT NULL DEFAULT 0 COMMENT '租户ID',
+    `code`                 VARCHAR(150)          NOT NULL DEFAULT '' COMMENT '编号',
+    `title`                VARCHAR(150)          NOT NULL DEFAULT '' COMMENT '标题',
+    `details`              VARCHAR(255)          NOT NULL DEFAULT '' COMMENT '描述',
+    `description`          VARCHAR(255)          NOT NULL DEFAULT '' COMMENT '备注说明',
+    `collection_name`      VARCHAR(255)          NOT NULL DEFAULT '',
+    `top_k`                SMALLINT              NOT NULL DEFAULT 1 COMMENT '单次召回数量',
+    `similarity_threshold` SMALLINT              NOT NULL DEFAULT 1 COMMENT '相似度阈值',
+    `chunk_size`           DECIMAL(10, 2)        NOT NULL DEFAULT 1 COMMENT '分片大小',
+    `chunk_overlap`        DECIMAL(10, 2)        NOT NULL DEFAULT 1 COMMENT '分片重叠',
+    `metadata`             TEXT                  NULL COMMENT '元数据',
+    `status`               SMALLINT              NOT NULL DEFAULT 1 COMMENT '状态',
+    `version`              BIGINT                NOT NULL DEFAULT 0 COMMENT '版本号',
+    `active`               SMALLINT              NOT NULL DEFAULT 1 COMMENT '启用状态',
+    created_by             BIGINT                NOT NULL DEFAULT 0 COMMENT '创建人',
+    created_at             DATETIME              NOT NULL DEFAULT NOW() COMMENT '创建时间',
+    updated_by             BIGINT                NOT NULL DEFAULT 0 COMMENT '修改人',
+    updated_at             DATETIME              NOT NULL DEFAULT NOW() COMMENT '修改时间',
+    deleted_by             BIGINT                NOT NULL DEFAULT 0 COMMENT '删除人',
+    deleted_at             DATETIME              NULL COMMENT '删除时间'
 ) COMMENT '智能体';
 
 CREATE INDEX ix_sys_ai_kb__tenant_id ON sys_ai_kb (tenant_id);
 CREATE INDEX ix_sys_ai_kb__biz_type ON sys_ai_kb (code);
 
---
--- 知识库知识条目
---
-
 DROP TABLE IF EXISTS sys_ai_kb_item;
 
-CREATE TABLE sys_ai_kb_item
-(
-    `id`             BIGINT       NOT NULL PRIMARY KEY AUTO_INCREMENT COMMENT 'ID',
-    `tenant_id`      BIGINT       NOT NULL DEFAULT 0 COMMENT '租户ID',
-    `kb_id`          BIGINT       NOT NULL DEFAULT 0 COMMENT '知识库ID',
-    `biz_type`       VARCHAR(100) NOT NULL DEFAULT '' COMMENT '业务类型',
-    `biz_id`         BIGINT       NOT NULL DEFAULT 0 COMMENT '业务ID',
-    `type`           VARCHAR(100) NOT NULL DEFAULT '' COMMENT '类型',
-    `title`          VARCHAR(100) NOT NULL DEFAULT '' COMMENT '标题',
-    `question`       TEXT         NULL COMMENT '问题',
-    `answer`         TEXT         NULL COMMENT '答案',
-    `content`        TEXT         NULL COMMENT '原始内容',
-    `content_type`   VARCHAR(100) NOT NULL DEFAULT '' COMMENT '内容类型',
-    `content_hash`   VARCHAR(255) NOT NULL DEFAULT '' COMMENT '内容哈希，用于去重或变更检测',
-    `content_size`   BIGINT       NOT NULL DEFAULT 0 COMMENT '内容大小',
-    `chunk_strategy` VARCHAR(100) NOT NULL DEFAULT '' COMMENT '分片策略（TOKEN/RECURSIVE/MARKDOWN）',
-    `metadata`       TEXT         NULL COMMENT '扩展元数据',
-    `extra`          TEXT         NULL COMMENT '附加数据',
-    `vectorized`     SMALLINT     NOT NULL DEFAULT 0 COMMENT '是否已向量化',
-    `status`         SMALLINT     NOT NULL DEFAULT 1 COMMENT '状态',
-    `version`        BIGINT       NOT NULL DEFAULT 0 COMMENT '版本号',
-    `active`         SMALLINT     NOT NULL DEFAULT 1 COMMENT '启用状态',
-    `created_by`     BIGINT       NOT NULL DEFAULT 0 COMMENT '创建人',
-    `created_at`     DATETIME     NOT NULL DEFAULT NOW() COMMENT '创建时间',
-    `updated_by`     BIGINT       NOT NULL DEFAULT 0 COMMENT '修改人',
-    `updated_at`     DATETIME     NOT NULL DEFAULT NOW() COMMENT '修改时间',
-    `deleted_by`     BIGINT       NOT NULL DEFAULT 0 COMMENT '删除人',
-    `deleted_at`     DATETIME     NULL COMMENT '删除时间'
-) COMMENT '知识库知识条目';
+CREATE TABLE sys_ai_kb_item (
+    `id`             BIGINT AUTO_INCREMENT NOT NULL PRIMARY KEY COMMENT 'ID',
+    `tenant_id`      BIGINT                NOT NULL DEFAULT 0 COMMENT '租户ID',
+    `kb_id`          BIGINT                NOT NULL DEFAULT 0 COMMENT '知识库ID',
+    `biz_type`       VARCHAR(100)          NOT NULL DEFAULT '' COMMENT '业务类型',
+    `biz_id`         BIGINT                NOT NULL DEFAULT 0 COMMENT '业务ID',
+    `type`           VARCHAR(100)          NOT NULL DEFAULT '' COMMENT '类型',
+    `title`          VARCHAR(100)          NOT NULL DEFAULT '' COMMENT '标题',
+    `question`       TEXT                  NULL COMMENT '问题',
+    `answer`         TEXT                  NULL COMMENT '答案',
+    `content`        TEXT                  NULL COMMENT '原始内容',
+    `content_type`   VARCHAR(100)          NOT NULL DEFAULT '' COMMENT '内容类型',
+    `content_hash`   VARCHAR(255)          NOT NULL DEFAULT '' COMMENT '内容哈希，用于去重或变更检测',
+    `content_size`   BIGINT                NOT NULL DEFAULT 0 COMMENT '内容大小',
+    `chunk_strategy` VARCHAR(100)          NOT NULL DEFAULT '' COMMENT '分片策略（TOKEN/RECURSIVE/MARKDOWN）',
+    `metadata`       TEXT                  NULL COMMENT '扩展元数据',
+    `extra`          TEXT                  NULL COMMENT '附加数据',
+    `vectorized`     SMALLINT              NOT NULL DEFAULT 0 COMMENT '是否已向量化',
+    `status`         SMALLINT              NOT NULL DEFAULT 1 COMMENT '状态',
+    `version`        BIGINT                NOT NULL DEFAULT 0 COMMENT '版本号',
+    `active`         SMALLINT              NOT NULL DEFAULT 1 COMMENT '启用状态',
+    created_by       BIGINT                NOT NULL DEFAULT 0 COMMENT '创建人',
+    created_at       DATETIME              NOT NULL DEFAULT NOW() COMMENT '创建时间',
+    updated_by       BIGINT                NOT NULL DEFAULT 0 COMMENT '修改人',
+    updated_at       DATETIME              NOT NULL DEFAULT NOW() COMMENT '修改时间',
+    deleted_by       BIGINT                NOT NULL DEFAULT 0 COMMENT '删除人',
+    deleted_at       DATETIME              NULL COMMENT '删除时间'
+) COMMENT '知识库关联表';
 
 CREATE INDEX ix_sys_ai_kb_item__tenant_id ON sys_ai_kb_item (tenant_id);
 CREATE INDEX ix_sys_ai_kb_item__kb_id ON sys_ai_kb_item (kb_id);
@@ -2258,36 +2179,35 @@ CREATE INDEX ix_sys_ai_kb_item__biz_type ON sys_ai_kb_item (biz_type);
 
 DROP TABLE IF EXISTS sys_ai_kb_chunk;
 
-CREATE TABLE sys_ai_kb_chunk
-(
-    `id`              BIGINT       NOT NULL PRIMARY KEY AUTO_INCREMENT COMMENT 'ID',
-    `tenant_id`       BIGINT       NOT NULL DEFAULT 0 COMMENT '租户ID',
-    `kb_id`           BIGINT       NOT NULL DEFAULT 0 COMMENT '知识库ID',
-    `kb_item_id`      BIGINT       NOT NULL DEFAULT 0 COMMENT '所属知识库条目（文档）ID',
-    `biz_type`        VARCHAR(100) NOT NULL DEFAULT '' COMMENT '业务类型',
-    `title`           VARCHAR(100) NOT NULL DEFAULT '' COMMENT '标题',
-    `content`         TEXT         NULL COMMENT '分片文本内容',
-    `content_type`    VARCHAR(100) NOT NULL DEFAULT '' COMMENT '内容类型',
-    `content_size`    BIGINT       NOT NULL DEFAULT 0 COMMENT '分片文本大小（字符/字节）',
-    `content_hash`    VARCHAR(255) NOT NULL DEFAULT '' COMMENT '内容哈希，用于去重或变更检测',
-    `chunk_index`     INT          NOT NULL DEFAULT 0 COMMENT '分片序号（同一文档内从0递增）',
-    `chunk_total`     INT          NOT NULL DEFAULT 0 COMMENT '所属文档总分片数',
-    `chunk_strategy`  VARCHAR(100) NOT NULL DEFAULT '' COMMENT '切分策略（token/character/recursive/markdown/sentence）',
-    `start_index`     INT          NOT NULL DEFAULT 0 COMMENT '分片在原文中的起始位置',
-    `end_index`       INT          NOT NULL DEFAULT 0 COMMENT '分片在原文中的结束位置',
-    `embedding_model` VARCHAR(255) NOT NULL DEFAULT '' COMMENT '生成向量的嵌入模型标识',
-    `vector_doc_id`   VARCHAR(255) NOT NULL DEFAULT '' COMMENT '向量库中对应的向量文档ID（ES 向量集合内）',
-    `vectorized`      SMALLINT     NOT NULL DEFAULT 0 COMMENT '是否已向量化入库',
-    `metadata`        TEXT         NULL COMMENT '分片元数据',
-    `status`          SMALLINT     NOT NULL DEFAULT 1 COMMENT '状态',
-    `version`         BIGINT       NOT NULL DEFAULT 0 COMMENT '版本号',
-    `active`          SMALLINT     NOT NULL DEFAULT 1 COMMENT '启用状态',
-    `created_by`      BIGINT       NOT NULL DEFAULT 0 COMMENT '创建人',
-    `created_at`      DATETIME     NOT NULL DEFAULT NOW() COMMENT '创建时间',
-    `updated_by`      BIGINT       NOT NULL DEFAULT 0 COMMENT '修改人',
-    `updated_at`      DATETIME     NOT NULL DEFAULT NOW() COMMENT '修改时间',
-    `deleted_by`      BIGINT       NOT NULL DEFAULT 0 COMMENT '删除人',
-    `deleted_at`      DATETIME     NULL COMMENT '删除时间'
+CREATE TABLE sys_ai_kb_chunk (
+    `id`              BIGINT AUTO_INCREMENT NOT NULL PRIMARY KEY COMMENT 'ID',
+    `tenant_id`       BIGINT                NOT NULL DEFAULT 0 COMMENT '租户ID',
+    `kb_id`           BIGINT                NOT NULL DEFAULT 0 COMMENT '知识库ID',
+    `kb_item_id`      BIGINT                NOT NULL DEFAULT 0 COMMENT '所属知识库条目（文档）ID',
+    `biz_type`        VARCHAR(100)          NOT NULL DEFAULT '' COMMENT '业务类型',
+    `title`           VARCHAR(100)          NOT NULL DEFAULT '' COMMENT '标题',
+    `content`         TEXT                  NULL COMMENT '分片内容',
+    `content_type`    VARCHAR(100)          NOT NULL DEFAULT '' COMMENT '内容类型',
+    `content_size`    BIGINT                NOT NULL DEFAULT 0 COMMENT '内容大小',
+    `content_hash`    VARCHAR(255)          NOT NULL DEFAULT '' COMMENT '内容哈希，用于去重或变更检测',
+    `chunk_index`     INT                   NOT NULL DEFAULT 0 COMMENT '分片序号（从0开始）',
+    `chunk_total`     INT                   NOT NULL DEFAULT 0 COMMENT '所属文档总分片数',
+    `chunk_strategy`  VARCHAR(100)          NOT NULL DEFAULT '' COMMENT '分片策略（token / paragraph 等）',
+    `start_index`     INT                   NOT NULL DEFAULT 0 COMMENT '分片在原文中的起始位置',
+    `end_index`       INT                   NOT NULL DEFAULT 0 COMMENT '分片在原文中的结束位置',
+    `embedding_model` VARCHAR(255)          NOT NULL DEFAULT '' COMMENT '生成该分片向量所使用的嵌入模型',
+    `vector_doc_id`   VARCHAR(255)          NOT NULL DEFAULT '' COMMENT '向量库中的文档ID',
+    `vectorized`      SMALLINT              NOT NULL DEFAULT 0 COMMENT '是否已向量化',
+    `metadata`        TEXT                  NULL COMMENT '扩展元数据',
+    `status`          SMALLINT              NOT NULL DEFAULT 1 COMMENT '状态',
+    `version`         BIGINT                NOT NULL DEFAULT 0 COMMENT '版本号',
+    `active`          SMALLINT              NOT NULL DEFAULT 1 COMMENT '启用状态',
+    created_by        BIGINT                NOT NULL DEFAULT 0 COMMENT '创建人',
+    created_at        DATETIME              NOT NULL DEFAULT NOW() COMMENT '创建时间',
+    updated_by        BIGINT                NOT NULL DEFAULT 0 COMMENT '修改人',
+    updated_at        DATETIME              NOT NULL DEFAULT NOW() COMMENT '修改时间',
+    deleted_by        BIGINT                NOT NULL DEFAULT 0 COMMENT '删除人',
+    deleted_at        DATETIME              NULL COMMENT '删除时间'
 ) COMMENT '知识库知识分片';
 
 CREATE INDEX ix_sys_ai_kb_chunk__tenant_id ON sys_ai_kb_chunk (tenant_id);
@@ -2296,35 +2216,33 @@ CREATE INDEX ix_sys_ai_kb_chunk__kb_item_id ON sys_ai_kb_chunk (kb_item_id);
 CREATE INDEX ix_sys_ai_kb_chunk__biz_type ON sys_ai_kb_chunk (biz_type);
 CREATE INDEX ix_sys_ai_kb_chunk__vector_doc ON sys_ai_kb_chunk (vector_doc_id);
 
+
 --
 -- 向量化任务
 --
 
 DROP TABLE IF EXISTS sys_ai_kb_task;
 
-CREATE TABLE sys_ai_kb_task
-(
-    `id`            BIGINT       NOT NULL PRIMARY KEY AUTO_INCREMENT COMMENT 'ID',
-    `tenant_id`     BIGINT       NOT NULL DEFAULT 0 COMMENT '租户ID',
-    `kb_id`         BIGINT       NOT NULL DEFAULT 0 COMMENT '知识库ID',
-    `kb_item_id`    BIGINT       NOT NULL DEFAULT 0 COMMENT '知识条目ID',
-    `task_id`       VARCHAR(150) NOT NULL DEFAULT '' COMMENT '任务标识',
-    `task_type`     VARCHAR(50)  NOT NULL DEFAULT '' COMMENT '任务类型（ITEM/REBUILD）',
-    `progress`      INT          NOT NULL DEFAULT 0 COMMENT '进度',
-    `token_usage`   BIGINT       NOT NULL DEFAULT 0 COMMENT '消耗词元',
-    `exception`     TEXT         NULL COMMENT '异常信息',
-    `retry_count`   INT          NOT NULL DEFAULT 0 COMMENT '已重试次数',
-    `next_retry_at` DATETIME     NULL COMMENT '下次重试时间',
-    `status`        SMALLINT     NOT NULL DEFAULT 1 COMMENT '状态',
-    `version`       BIGINT       NOT NULL DEFAULT 0 COMMENT '版本号',
-    `active`        SMALLINT     NOT NULL DEFAULT 1 COMMENT '启用状态',
-    `created_by`    BIGINT       NOT NULL DEFAULT 0 COMMENT '创建人',
-    `created_at`    DATETIME     NOT NULL DEFAULT NOW() COMMENT '创建时间',
-    `updated_by`    BIGINT       NOT NULL DEFAULT 0 COMMENT '修改人',
-    `updated_at`    DATETIME     NOT NULL DEFAULT NOW() COMMENT '修改时间',
-    `deleted_by`    BIGINT       NOT NULL DEFAULT 0 COMMENT '删除人',
-    `deleted_at`    DATETIME     NULL COMMENT '删除时间'
-) COMMENT '知识库向量化任务';
+CREATE TABLE sys_ai_kb_task (
+    `id`        BIGINT AUTO_INCREMENT NOT NULL PRIMARY KEY COMMENT 'ID',
+    `tenant_id` BIGINT                NOT NULL DEFAULT 0 COMMENT '租户ID',
+    kb_id       BIGINT                NOT NULL DEFAULT 0 COMMENT '知识库ID',
+    kb_item_id  BIGINT                NOT NULL DEFAULT 0 COMMENT '知识库条目ID',
+    task_id     VARCHAR(150)          NOT NULL DEFAULT '' COMMENT '任务ID',
+    task_type   VARCHAR(50)           NOT NULL DEFAULT '' COMMENT '任务类型',
+    progress    INT                   NOT NULL DEFAULT 0 COMMENT '进度',
+    token_usage BIGINT                NOT NULL DEFAULT 0 COMMENT 'Token 使用量',
+    exception   TEXT                  NULL COMMENT '异常信息',
+    status      SMALLINT              NOT NULL DEFAULT 1 COMMENT '状态',
+    `version`   BIGINT                NOT NULL DEFAULT 0 COMMENT '版本号',
+    `active`    SMALLINT              NOT NULL DEFAULT 1 COMMENT '启用状态',
+    created_by  BIGINT                NOT NULL DEFAULT 0 COMMENT '创建人',
+    created_at  DATETIME              NOT NULL DEFAULT NOW() COMMENT '创建时间',
+    updated_by  BIGINT                NOT NULL DEFAULT 0 COMMENT '修改人',
+    updated_at  DATETIME              NOT NULL DEFAULT NOW() COMMENT '修改时间',
+    deleted_by  BIGINT                NOT NULL DEFAULT 0 COMMENT '删除人',
+    deleted_at  DATETIME              NULL COMMENT '删除时间'
+);
 
 CREATE INDEX ix_sys_ai_kb_task__tenant_id ON sys_ai_kb_task (tenant_id);
 CREATE INDEX ix_sys_ai_kb_task__kb_id ON sys_ai_kb_task (kb_id);
@@ -2337,24 +2255,23 @@ CREATE INDEX ix_sys_ai_kb_task__status ON sys_ai_kb_task (status);
 
 DROP TABLE IF EXISTS sys_ai_api_key;
 
-CREATE TABLE sys_ai_api_key
-(
-    `id`          BIGINT       NOT NULL PRIMARY KEY AUTO_INCREMENT COMMENT 'ID',
-    `tenant_id`   BIGINT       NOT NULL DEFAULT 0 COMMENT '租户ID',
-    `biz_type`    VARCHAR(150) NOT NULL DEFAULT '' COMMENT '业务类型',
-    `app_id`      VARCHAR(150) NOT NULL DEFAULT '' COMMENT 'App ID',
-    `app_name`    VARCHAR(150) NOT NULL DEFAULT '' COMMENT 'App Name',
-    `app_secret`  VARCHAR(500) NOT NULL DEFAULT '' COMMENT 'App Secret',
-    `description` VARCHAR(255) NOT NULL DEFAULT '' COMMENT '描述',
-    `status`      SMALLINT     NOT NULL DEFAULT 1 COMMENT '状态',
-    `version`     BIGINT       NOT NULL DEFAULT 0 COMMENT '版本号',
-    `active`      SMALLINT     NOT NULL DEFAULT 1 COMMENT '启用状态',
-    `created_by`  BIGINT       NOT NULL DEFAULT 0 COMMENT '创建人',
-    `created_at`  DATETIME     NOT NULL DEFAULT NOW() COMMENT '创建时间',
-    `updated_by`  BIGINT       NOT NULL DEFAULT 0 COMMENT '修改人',
-    `updated_at`  DATETIME     NOT NULL DEFAULT NOW() COMMENT '修改时间',
-    `deleted_by`  BIGINT       NOT NULL DEFAULT 0 COMMENT '删除人',
-    `deleted_at`  DATETIME     NULL COMMENT '删除时间'
+CREATE TABLE sys_ai_api_key (
+    `id`          BIGINT AUTO_INCREMENT NOT NULL PRIMARY KEY COMMENT 'ID',
+    `tenant_id`   BIGINT                NOT NULL DEFAULT 0 COMMENT '租户ID',
+    `biz_type`    VARCHAR(150)          NOT NULL DEFAULT '' COMMENT '业务类型',
+    `app_id`      VARCHAR(150)          NOT NULL DEFAULT '' COMMENT 'App ID',
+    `app_name`    VARCHAR(150)          NOT NULL DEFAULT '' COMMENT 'App Name',
+    `app_secret`  VARCHAR(500)          NOT NULL DEFAULT '' COMMENT 'App Secret',
+    `description` VARCHAR(255)          NOT NULL DEFAULT '' COMMENT '描述',
+    `status`      SMALLINT              NOT NULL DEFAULT 1 COMMENT '状态',
+    `version`     BIGINT                NOT NULL DEFAULT 0 COMMENT '版本号',
+    `active`      SMALLINT              NOT NULL DEFAULT 1 COMMENT '启用状态',
+    created_by    BIGINT                NOT NULL DEFAULT 0 COMMENT '创建人',
+    created_at    DATETIME              NOT NULL DEFAULT NOW() COMMENT '创建时间',
+    updated_by    BIGINT                NOT NULL DEFAULT 0 COMMENT '修改人',
+    updated_at    DATETIME              NOT NULL DEFAULT NOW() COMMENT '修改时间',
+    deleted_by    BIGINT                NOT NULL DEFAULT 0 COMMENT '删除人',
+    deleted_at    DATETIME              NULL COMMENT '删除时间'
 ) COMMENT 'AI API Key';
 
 CREATE INDEX ix_sys_ai_api_key__tenant_id ON sys_ai_api_key (tenant_id);
@@ -2366,19 +2283,23 @@ CREATE INDEX ix_sys_ai_api_key__apikey ON sys_ai_api_key (app_id);
 
 DROP TABLE IF EXISTS sys_ai_session;
 
-CREATE TABLE IF NOT EXISTS sys_ai_session
-(
-    `id`            BIGINT       NOT NULL PRIMARY KEY AUTO_INCREMENT COMMENT 'ID',
-    `tenant_id`     BIGINT       NOT NULL DEFAULT 0 COMMENT '租户ID',
-    `user_id`       VARCHAR(150) NOT NULL DEFAULT '' COMMENT '用户ID',
-    `session_id`    VARCHAR(150) NOT NULL COMMENT '对话ID',
-    `metadata`      LONGTEXT     NOT NULL COMMENT 'Metadata',
-    `event_version` BIGINT       NOT NULL DEFAULT 0 COMMENT 'Event Version',
-    `expires_at`    DATETIME     NULL COMMENT '过期时间',
-    `version`       BIGINT       NOT NULL DEFAULT 0 COMMENT '版本号',
-    `active`        SMALLINT     NOT NULL DEFAULT 1 COMMENT '启用状态',
-    `created_by`    BIGINT       NOT NULL DEFAULT 0 COMMENT '创建人',
-    `created_at`    DATETIME     NOT NULL DEFAULT NOW() COMMENT '创建时间'
+CREATE TABLE IF NOT EXISTS sys_ai_session (
+    `id`              BIGINT       NOT NULL PRIMARY KEY AUTO_INCREMENT COMMENT 'ID',
+    `tenant_id`       BIGINT       NOT NULL DEFAULT 0 COMMENT '租户ID',
+    `user_id`         VARCHAR(150) NOT NULL DEFAULT '' COMMENT '用户ID',
+    `session_id`      VARCHAR(150) NOT NULL DEFAULT '' COMMENT '对话ID',
+    `biz_type`        VARCHAR(150) NOT NULL DEFAULT '' COMMENT '业务类型',
+    `chat_type`       VARCHAR(150) NOT NULL DEFAULT '' COMMENT '对话类型',
+    `chat_agent_code` VARCHAR(150) NOT NULL DEFAULT '' COMMENT '智能体编号',
+    `chat_model_code` VARCHAR(150) NOT NULL DEFAULT '' COMMENT '模型编号',
+    `chat_kb_code`    VARCHAR(150) NOT NULL DEFAULT '' COMMENT '知识库编号',
+    `metadata`        LONGTEXT     NOT NULL COMMENT 'Metadata',
+    `event_version`   BIGINT       NOT NULL DEFAULT 0 COMMENT 'Event Version',
+    `expires_at`      DATETIME     NULL COMMENT '过期时间',
+    `version`         BIGINT       NOT NULL DEFAULT 0 COMMENT '版本号',
+    `active`          SMALLINT     NOT NULL DEFAULT 1 COMMENT '启用状态',
+    `created_by`      BIGINT       NOT NULL DEFAULT 0 COMMENT '创建人',
+    `created_at`      DATETIME     NOT NULL DEFAULT NOW() COMMENT '创建时间'
 ) COMMENT 'AI Session';
 
 CREATE UNIQUE INDEX ux_sys_ai_session__session_id ON sys_ai_session (session_id);
@@ -2392,8 +2313,7 @@ CREATE INDEX ix_sys_ai_session__expires_at ON sys_ai_session (expires_at);
 
 DROP TABLE IF EXISTS sys_ai_session_index;
 
-CREATE TABLE IF NOT EXISTS sys_ai_session_index
-(
+CREATE TABLE IF NOT EXISTS sys_ai_session_index (
     `id`         BIGINT       NOT NULL PRIMARY KEY AUTO_INCREMENT COMMENT 'ID',
     `tenant_id`  BIGINT       NOT NULL DEFAULT 0 COMMENT '租户ID',
     `session_id` VARCHAR(150) NOT NULL COMMENT '对话ID',
@@ -2410,8 +2330,7 @@ CREATE INDEX ix_sys_ai_session_index__name_value ON sys_ai_session_index (attr_n
 
 DROP TABLE IF EXISTS sys_ai_session_event;
 
-CREATE TABLE IF NOT EXISTS sys_ai_session_event
-(
+CREATE TABLE IF NOT EXISTS sys_ai_session_event (
     `id`               BIGINT       NOT NULL PRIMARY KEY AUTO_INCREMENT COMMENT '事件顺序ID（对应参考 seq）',
     `tenant_id`        BIGINT       NOT NULL DEFAULT 0 COMMENT '租户ID',
     `session_id`       VARCHAR(150) NOT NULL COMMENT '会话ID',
@@ -2437,33 +2356,32 @@ CREATE INDEX ix_sys_ai_session_event__session_type_id ON sys_ai_session_event (s
 CREATE INDEX ix_sys_ai_session_event__archived ON sys_ai_session_event (session_id, archived);
 
 --
--- AI 用量统计
+-- 用量统计
 --
 
 DROP TABLE IF EXISTS sys_ai_usage;
 
-CREATE TABLE sys_ai_usage
-(
-    `id`                BIGINT       NOT NULL PRIMARY KEY AUTO_INCREMENT COMMENT 'ID',
-    `tenant_id`         BIGINT       NOT NULL DEFAULT 0 COMMENT '租户ID',
-    `user_id`           BIGINT       NOT NULL DEFAULT 0 COMMENT '用户ID',
-    `usage_type`        VARCHAR(50)  NOT NULL DEFAULT '' COMMENT '用量类型（CHAT/SEARCH/EMBEDDING/RERANK）',
-    `model_name`        VARCHAR(255) NOT NULL DEFAULT '' COMMENT '模型名称',
-    `kb_id`             BIGINT       NOT NULL DEFAULT 0 COMMENT '知识库ID',
-    `conversation_id`   VARCHAR(64)  NOT NULL DEFAULT '' COMMENT '会话ID',
-    `prompt_tokens`     INT          NOT NULL DEFAULT 0 COMMENT '输入token',
-    `completion_tokens` INT          NOT NULL DEFAULT 0 COMMENT '输出token',
-    `total_tokens`      INT          NOT NULL DEFAULT 0 COMMENT '总token',
-    `call_count`        INT          NOT NULL DEFAULT 0 COMMENT '调用次数',
-    `version`           BIGINT       NOT NULL DEFAULT 0 COMMENT '版本号',
-    `active`            SMALLINT     NOT NULL DEFAULT 1 COMMENT '启用状态',
-    `created_by`        BIGINT       NOT NULL DEFAULT 0 COMMENT '创建人',
-    `created_at`        DATETIME     NOT NULL DEFAULT NOW() COMMENT '创建时间',
-    `updated_by`        BIGINT       NOT NULL DEFAULT 0 COMMENT '修改人',
-    `updated_at`        DATETIME     NOT NULL DEFAULT NOW() COMMENT '修改时间',
-    `deleted_by`        BIGINT       NOT NULL DEFAULT 0 COMMENT '删除人',
-    `deleted_at`        DATETIME     NULL COMMENT '删除时间'
-) COMMENT 'AI用量统计';
+CREATE TABLE sys_ai_usage (
+    `id`              BIGINT AUTO_INCREMENT NOT NULL PRIMARY KEY COMMENT 'ID',
+    `tenant_id`       BIGINT                NOT NULL DEFAULT 0 COMMENT '租户ID',
+    user_id           BIGINT                NOT NULL DEFAULT 0 COMMENT '用户ID',
+    usage_type        VARCHAR(50)           NOT NULL DEFAULT '' COMMENT '用量类型',
+    model_name        VARCHAR(255)          NOT NULL DEFAULT '' COMMENT '模型名称',
+    kb_id             BIGINT                NOT NULL DEFAULT 0 COMMENT '知识库ID',
+    conversation_id   VARCHAR(64)           NOT NULL DEFAULT '' COMMENT '会话ID',
+    prompt_tokens     INT                   NOT NULL DEFAULT 0 COMMENT '输入token',
+    completion_tokens INT                   NOT NULL DEFAULT 0 COMMENT '输出token',
+    total_tokens      INT                   NOT NULL DEFAULT 0 COMMENT '',
+    call_count        INT                   NOT NULL DEFAULT 0 COMMENT '调用次数',
+    `version`         BIGINT                NOT NULL DEFAULT 0 COMMENT '版本号',
+    `active`          SMALLINT              NOT NULL DEFAULT 1 COMMENT '启用状态',
+    created_by        BIGINT                NOT NULL DEFAULT 0 COMMENT '创建人',
+    created_at        DATETIME              NOT NULL DEFAULT NOW() COMMENT '创建时间',
+    updated_by        BIGINT                NOT NULL DEFAULT 0 COMMENT '修改人',
+    updated_at        DATETIME              NOT NULL DEFAULT NOW() COMMENT '修改时间',
+    deleted_by        BIGINT                NOT NULL DEFAULT 0 COMMENT '删除人',
+    deleted_at        DATETIME              NULL COMMENT '删除时间'
+) COMMENT '用量统计';
 
 CREATE INDEX ix_sys_ai_usage__tenant_id ON sys_ai_usage (tenant_id);
 CREATE INDEX ix_sys_ai_usage__usage_type ON sys_ai_usage (usage_type);
@@ -2480,8 +2398,7 @@ CREATE INDEX ix_sys_ai_usage__user_id ON sys_ai_usage (user_id);
 
 DROP TABLE IF EXISTS sys_open_wxmp_app;
 
-CREATE TABLE sys_open_wxmp_app
-(
+CREATE TABLE sys_open_wxmp_app (
     `id`          BIGINT       NOT NULL PRIMARY KEY AUTO_INCREMENT COMMENT 'ID',
     `tenant_id`   BIGINT       NOT NULL DEFAULT 0 COMMENT '租户ID',
     `title`       VARCHAR(100) NOT NULL DEFAULT '' COMMENT '公众号名称',
@@ -2510,8 +2427,7 @@ CREATE TABLE sys_open_wxmp_app
 
 DROP TABLE IF EXISTS sys_open_wxma_app;
 
-CREATE TABLE sys_open_wxma_app
-(
+CREATE TABLE sys_open_wxma_app (
     `id`          BIGINT       NOT NULL PRIMARY KEY AUTO_INCREMENT COMMENT 'ID',
     `tenant_id`   BIGINT       NOT NULL DEFAULT 0 COMMENT '租户ID',
     `title`       VARCHAR(100) NOT NULL DEFAULT '' COMMENT '公众号名称',
@@ -2539,8 +2455,7 @@ CREATE TABLE sys_open_wxma_app
 
 DROP TABLE IF EXISTS sys_open_wxcp_app;
 
-CREATE TABLE sys_open_wxcp_app
-(
+CREATE TABLE sys_open_wxcp_app (
     `id`          BIGINT       NOT NULL PRIMARY KEY AUTO_INCREMENT COMMENT 'ID',
     `tenant_id`   BIGINT       NOT NULL DEFAULT 0 COMMENT '租户ID',
     `title`       VARCHAR(100) NOT NULL DEFAULT '' COMMENT '公众号名称',
@@ -2567,8 +2482,7 @@ CREATE TABLE sys_open_wxcp_app
 
 DROP TABLE IF EXISTS sys_open_lark_app;
 
-CREATE TABLE sys_open_lark_app
-(
+CREATE TABLE sys_open_lark_app (
     `id`          BIGINT       NOT NULL PRIMARY KEY AUTO_INCREMENT COMMENT 'ID',
     `tenant_id`   BIGINT       NOT NULL DEFAULT 0 COMMENT '租户ID',
     `title`       VARCHAR(100) NOT NULL DEFAULT '' COMMENT '公众号名称',
@@ -2595,8 +2509,7 @@ CREATE TABLE sys_open_lark_app
 
 DROP TABLE IF EXISTS sys_open_dingtalk_app;
 
-CREATE TABLE sys_open_dingtalk_app
-(
+CREATE TABLE sys_open_dingtalk_app (
     `id`          BIGINT       NOT NULL PRIMARY KEY AUTO_INCREMENT COMMENT 'ID',
     `tenant_id`   BIGINT       NOT NULL DEFAULT 0 COMMENT '租户ID',
     `title`       VARCHAR(100) NOT NULL DEFAULT '' COMMENT '公众号名称',

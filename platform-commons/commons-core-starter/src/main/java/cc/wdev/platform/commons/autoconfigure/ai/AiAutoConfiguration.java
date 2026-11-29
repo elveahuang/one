@@ -368,13 +368,15 @@ public class AiAutoConfiguration {
     public WebQuestionService aiQuestionManager(
         ObjectProvider<CacheService> cacheServices,
         ObjectProvider<AiProperties> aiPropertiesProvider,
+        ObjectProvider<SessionService> sessionServices,
         SseManager sseManager, SseTopicService sseTopicService) {
         long timeoutMinutes = 10L;
         AiProperties aiProperties = aiPropertiesProvider.getIfAvailable();
         if (aiProperties != null && aiProperties.getQuestionTimeoutMinutes() > 0) {
             timeoutMinutes = aiProperties.getQuestionTimeoutMinutes();
         }
-        return new WebQuestionServiceImpl(cacheServices.getIfAvailable(), sseManager, sseTopicService, timeoutMinutes);
+        return new WebQuestionServiceImpl(cacheServices.getIfAvailable(), sseManager, sseTopicService,
+            sessionServices, timeoutMinutes);
     }
 
     // ------------------------------------------------------------------------------
