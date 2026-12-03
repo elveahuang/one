@@ -8,6 +8,7 @@ dependencies {
     implementation(libs.bundles.springBootCore)
     implementation(libs.bundles.springBootServletStarter)
     implementation(libs.bundles.springAiCore)
+    implementation(libs.bundles.springAiAgent)
     implementation(libs.bundles.springAiReader)
     implementation(libs.bundles.springAiRagCore)
     implementation(libs.bundles.springAiCoreStarter)

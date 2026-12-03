@@ -90,7 +90,7 @@ public class UserWebController {
     @Authenticated
     @Operation(summary = "获取个人用户信息")
     @ApiResponse(description = "获取个人用户信息")
-    @GetMapping(API_V1_PREFIX + "/user")
+    @RequestMapping(API_V1_PREFIX + "/user")
     public R<UserInfoDto> userInfo() {
         return R.success(this.userApi.getUserInfo(SecurityUtils.getUsername()));
     }

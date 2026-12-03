@@ -18,6 +18,7 @@ dependencies {
     api(libs.bundles.swagger)
     api(libs.bundles.fory)
     compileOnly(libs.bundles.springAiCore)
+    compileOnly(libs.bundles.springAiAgent)
     compileOnly(libs.bundles.springAiReader)
     compileOnly(libs.bundles.springAiRagCore)
     compileOnly(libs.bundles.springCloudCore)

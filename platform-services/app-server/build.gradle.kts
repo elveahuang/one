@@ -9,6 +9,7 @@ plugins {
 dependencies {
     // libs
     implementation(rootProject.libs.bundles.springAiCore)
+    implementation(rootProject.libs.bundles.springAiAgent)
     implementation(rootProject.libs.bundles.springAiReader)
     implementation(rootProject.libs.bundles.springAiCoreStarter)
     implementation(rootProject.libs.bundles.springAiRagCore)

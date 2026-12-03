@@ -6,6 +6,7 @@ dependencies {
     // libs
     implementation(libs.bundles.springCore)
     implementation(libs.bundles.springAiCore)
+    implementation(libs.bundles.springAiAgent)
     implementation(libs.bundles.springAiCoreStarter)
     implementation(libs.bundles.springAiMcpCore)
     implementation(libs.bundles.springAiMcpStarter)

@@ -7,6 +7,7 @@ springDependencyManagementVersion = "1.1.7"
 springDocVersion = "3.2.1"
 springBootAdminVersion = "4.1.5"
 springAiVersion = "2.1.0"
+springAiAgentVersion = "0.8.0"
 springAiAgentUtilsVersion = "0.14.0"
 springAiMcpSecurityVersion = "0.1.14"
 embabelAgentVersion = "1.5.4"
@@ -199,6 +200,7 @@ spring-ai-starter-vector-store-elasticsearch = { module = "org.springframework.a
 mcp-client-security = { module = "org.springaicommunity:mcp-client-security", version.ref = "springAiMcpSecurityVersion" }
 mcp-server-security = { module = "org.springaicommunity:mcp-server-security", version.ref = "springAiMcpSecurityVersion" }
 mcp-server-security-spring-boot = { module = "org.springaicommunity:mcp-server-security-spring-boot", version.ref = "springAiMcpSecurityVersion" }
+spring-ai-agent = { module = "org.springframework.experimental.ai:spring-ai-agent", version.ref = "springAiAgentVersion" }
 spring-ai-agent-utils = { module = "org.springaicommunity:spring-ai-agent-utils", version.ref = "springAiAgentUtilsVersion" }
 
 # Spring Boot Admin
@@ -472,6 +474,7 @@ springCloudGatewayServerStarter = ["spring-cloud-starter-gateway-server-webflux"
 
 # Spring AI
 springAiCore = ["spring-ai-client-chat", "spring-ai-anthropic", "spring-ai-deepseek", "spring-ai-openai", "spring-ai-rag", "spring-ai-vector-store-advisor", "spring-ai-agent-utils", "spring-ai-session", "spring-ai-session-jdbc", "spring-ai-session-advisor"]
+springAiAgent = ["spring-ai-agent"]
 springAiReader = ["spring-ai-jsoup-document-reader", "spring-ai-markdown-document-reader", "spring-ai-pdf-document-reader", "spring-ai-tika-document-reader"]
 springAiCoreStarter = ["spring-ai-autoconfigure-model-tool", "spring-ai-autoconfigure-retry", "spring-ai-autoconfigure-model-chat-observation"]
 springAiBaseStarter = ["spring-ai-starter-model-openai", "spring-ai-starter-model-deepseek"]
