@@ -1,6 +1,7 @@
 cc.wdev.platform.commons.autoconfigure.ai.AiAutoConfiguration
 cc.wdev.platform.commons.autoconfigure.ai.AiServiceAutoConfiguration
 cc.wdev.platform.commons.autoconfigure.core.CoreAutoConfiguration
+cc.wdev.platform.commons.autoconfigure.core.CoreLogbackAutoConfiguration
 cc.wdev.platform.commons.autoconfigure.core.AsyncAutoConfiguration
 cc.wdev.platform.commons.autoconfigure.core.JwtAutoConfiguration
 cc.wdev.platform.commons.autoconfigure.core.CacheCustomAutoConfiguration

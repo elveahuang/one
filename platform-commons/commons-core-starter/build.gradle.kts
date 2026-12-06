@@ -42,6 +42,7 @@ dependencies {
     compileOnly(libs.bundles.html)
     compileOnly(libs.bundles.ai)
     compileOnly(libs.bundles.pdf)
+    compileOnly(libs.bundles.logging)
     // modules
     api(project(":platform-commons:commons-core"))
     compileOnly(project(":platform-commons:commons-javacv"))

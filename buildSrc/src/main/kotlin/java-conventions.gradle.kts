@@ -161,6 +161,7 @@ configurations.configureEach {
         }
         if (requested.group == "io.opentelemetry.instrumentation") {
             if (requested.module.toString() == "io.opentelemetry.instrumentation:opentelemetry-reactor-3.1" ||
+                requested.module.toString() == "io.opentelemetry.instrumentation:opentelemetry-logback-appender-1.0" ||
                 requested.module.toString() == "io.opentelemetry.instrumentation:opentelemetry-instrumentation-api-incubator" ||
                 requested.module.toString() == "io.opentelemetry.instrumentation:opentelemetry-instrumentation-annotations-support"
             ) {

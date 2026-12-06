@@ -47,8 +47,8 @@ openTelemetryVersion = "1.68.0"
 openTelemetryIncubatorVersion = "1.68.0-alpha"
 opentelemetrySemconvVersion = "1.45.0"
 opentelemetrySemconvIncubatorVersion = "1.45.0-alpha"
-openTelemetryInstrumentationVersion = "2.32.1"
-openTelemetryInstrumentationIncubatorVersion = "2.32.1-alpha"
+openTelemetryInstrumentationVersion = "2.34.0"
+openTelemetryInstrumentationIncubatorVersion = "2.34.0-alpha"
 micrometerVersion = "1.17.2"
 errorProneAnnotationsVersion = "2.52.0"
 checkerQualVersion = "4.4.0"
@@ -121,6 +121,7 @@ spring-boot-configuration-processor = { module = "org.springframework.boot:sprin
 spring-boot-devtools = { module = "org.springframework.boot:spring-boot-devtools" }
 spring-boot-starter = { module = "org.springframework.boot:spring-boot-starter" }
 spring-boot-starter-actuator = { module = "org.springframework.boot:spring-boot-starter-actuator" }
+spring-boot-starter-opentelemetry = { module = "org.springframework.boot:spring-boot-starter-opentelemetry" }
 spring-boot-starter-test = { module = "org.springframework.boot:spring-boot-starter-test" }
 spring-boot-starter-aspectj = { module = "org.springframework.boot:spring-boot-starter-aspectj" }
 spring-boot-starter-webmvc = { module = "org.springframework.boot:spring-boot-starter-webmvc" }
@@ -386,6 +387,7 @@ oauth2-oidc-sdk = { module = "com.nimbusds:oauth2-oidc-sdk", version = "11.39" }
 spotbugs-annotations = { module = "com.github.spotbugs:spotbugs-annotations", version = "4.10.5" }
 logback-loki-appender = { module = "com.github.loki4j:loki-logback-appender", version = "2.1.0" }
 logback-logstash-encoder = { module = "net.logstash.logback:logstash-logback-encoder", version = "9.0" }
+logback-otel-encoder = { module = "io.opentelemetry.instrumentation:opentelemetry-logback-appender-1.0", version.ref = "openTelemetryInstrumentationIncubatorVersion" }
 fory-core = { module = "org.apache.fory:fory-core", version = "1.7.8" }
 fory-format = { module = "org.apache.fory:fory-format", version = "1.7.8" }
 
@@ -441,7 +443,7 @@ excel = ["poi", "poi-ooxml", "poi-ooxml-full", "poi-scratchpad", "fesod-sheet"]
 http = ["okhttp", "okhttp-sse", "okhttp-jvm", "okhttp-logging-interceptor", "hc"]
 json = ["jackson-core", "jackson-databind", "gson", "json"]
 fory = ["fory-core", "fory-format"]
-logging = ["logback-logstash-encoder", "logback-loki-appender"]
+logging = ["logback-logstash-encoder", "logback-loki-appender", "logback-otel-encoder"]
 ai = ["openai-java", "anthropic-java", "dashscope-sdk-java", "tencentcloud-sdk-java-common", "tencentcloud-sdk-java-hunyuan", "tencentcloud-sdk-java-asr"]
 webjars = ["webjars-core", "webjars-jquery", "webjars-bootstrap", "webjars-bootstrap-icons", "webjars-popper-js"]
 swagger = ["swagger-annotations", "swagger-models"]
@@ -451,9 +453,9 @@ springCore = ["spring-aop", "spring-context", "spring-tx", "spring-web", "spring
 springBootDevtools = ["spring-boot-devtools"]
 springBootAnnotationProcessor = ["spring-boot-configuration-processor"]
 springBootCore = ["spring-boot", "spring-boot-autoconfigure", "spring-security-core", "spring-security-oauth2-jose"]
-springBootCoreStarter = ["spring-boot-starter-aspectj", "spring-boot-starter-actuator", "spring-boot-starter-thymeleaf", "spring-boot-starter-mail", "spring-boot-starter-validation", "spring-boot-starter-jackson", "spring-boot-starter"]
-springBootServletStarter = ["spring-boot-starter-aspectj", "spring-boot-starter-actuator", "spring-boot-starter-thymeleaf", "spring-boot-starter-mail", "spring-boot-starter-validation", "spring-boot-starter-jackson", "spring-boot-starter-webmvc"]
-springBootReactiveStarter = ["spring-boot-starter-aspectj", "spring-boot-starter-actuator", "spring-boot-starter-thymeleaf", "spring-boot-starter-mail", "spring-boot-starter-validation", "spring-boot-starter-jackson", "spring-boot-starter-webflux"]
+springBootCoreStarter = ["spring-boot-starter-aspectj", "spring-boot-starter-opentelemetry", "spring-boot-starter-actuator", "spring-boot-starter-thymeleaf", "spring-boot-starter-mail", "spring-boot-starter-validation", "spring-boot-starter-jackson", "spring-boot-starter"]
+springBootServletStarter = ["spring-boot-starter-aspectj", "spring-boot-starter-opentelemetry", "spring-boot-starter-actuator", "spring-boot-starter-thymeleaf", "spring-boot-starter-mail", "spring-boot-starter-validation", "spring-boot-starter-jackson", "spring-boot-starter-webmvc"]
+springBootReactiveStarter = ["spring-boot-starter-aspectj", "spring-boot-starter-opentelemetry", "spring-boot-starter-actuator", "spring-boot-starter-thymeleaf", "spring-boot-starter-mail", "spring-boot-starter-validation", "spring-boot-starter-jackson", "spring-boot-starter-webflux"]
 springBootShellStarter = ["spring-boot-starter", "spring-boot-starter-shell"]
 springBootAdminClientStarter = ["spring-boot-admin-starter-client"]
 springBootAdminServerStarter = ["spring-boot-admin-starter-server"]

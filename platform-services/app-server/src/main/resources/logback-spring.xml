@@ -4,21 +4,23 @@
 
     <springProfile name="development | dev | local">
         <include resource="cc/wdev/logging/logback/console-appender.xml"/>
+        <include resource="cc/wdev/logging/logback/otel-appender.xml"/>
 
         <root level="INFO">
             <appender-ref ref="CONSOLE"/>
+            <appender-ref ref="OTEL"/>
         </root>
     </springProfile>
 
     <springProfile name="production | native">
         <include resource="cc/wdev/logging/logback/file-appender.xml"/>
         <include resource="cc/wdev/logging/logback/console-appender.xml"/>
-        <include resource="cc/wdev/logging/logback/loki-appender.xml"/>
+        <include resource="cc/wdev/logging/logback/otel-appender.xml"/>
 
         <root level="INFO">
             <appender-ref ref="CONSOLE"/>
             <appender-ref ref="FILE"/>
-            <appender-ref ref="LOKI"/>
+            <appender-ref ref="OTEL"/>
         </root>
     </springProfile>
 
