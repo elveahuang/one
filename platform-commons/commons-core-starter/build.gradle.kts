@@ -8,6 +8,7 @@ dependencies {
     annotationProcessor(libs.bundles.springBootAnnotationProcessor)
     compileOnly(libs.bundles.springBootServletStarter)
     compileOnly(libs.bundles.springBootReactiveStarter)
+    compileOnly(libs.bundles.springBootOtlpStarter)
     compileOnly(libs.bundles.springAiCore)
     compileOnly(libs.bundles.springAiBaseStarter)
     compileOnly(libs.bundles.springAiCoreStarter)

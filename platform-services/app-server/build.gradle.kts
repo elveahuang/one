@@ -15,6 +15,7 @@ dependencies {
     implementation(rootProject.libs.bundles.springAiRagCore)
     implementation(rootProject.libs.bundles.springAiMcpCore)
     implementation(rootProject.libs.bundles.springAiMcpStarter)
+    implementation(rootProject.libs.bundles.springBootOtlpStarter)
     implementation(rootProject.libs.bundles.springBootServletStarter)
     implementation(rootProject.libs.bundles.springSecurityCoreStarter)
     implementation(rootProject.libs.bundles.springSecurityAuthorizationServerStarter)

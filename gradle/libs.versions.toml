@@ -5,12 +5,12 @@ springShellVersion = "4.0.4"
 springCloudVersion = "2026.0.0"
 springDependencyManagementVersion = "1.1.7"
 springDocVersion = "3.2.1"
-springBootAdminVersion = "4.1.5"
+springBootAdminVersion = "4.1.6"
 springAiVersion = "2.1.0"
 springAiAgentVersion = "0.8.0"
 springAiAgentUtilsVersion = "0.14.0"
 springAiMcpSecurityVersion = "0.1.15"
-embabelAgentVersion = "1.5.4"
+embabelAgentVersion = "1.5.5"
 grpcVersion = "1.85.1"
 nettyVersion = "4.2.21.Final"
 cosidVersion = "5.1.0"
@@ -49,7 +49,7 @@ opentelemetrySemconvVersion = "1.45.0"
 opentelemetrySemconvIncubatorVersion = "1.45.0-alpha"
 openTelemetryInstrumentationVersion = "2.34.0"
 openTelemetryInstrumentationIncubatorVersion = "2.34.0-alpha"
-micrometerVersion = "1.17.2"
+micrometerVersion = "1.18.0"
 errorProneAnnotationsVersion = "2.52.0"
 checkerQualVersion = "4.4.0"
 jnaVersion = "5.19.1"
@@ -213,6 +213,9 @@ spring-boot-admin-starter-server = { module = "de.codecentric:spring-boot-admin-
 embabel-agent-openai = { module = "com.embabel.agent:embabel-agent-openai" }
 embabel-agent-starter-openai = { module = "com.embabel.agent:embabel-agent-starter-openai" }
 embabel-agent-starter-deepseek = { module = "com.embabel.agent:embabel-agent-starter-deepseek" }
+
+# Micrometer
+micrometer-registry-otlp = { module = "io.micrometer:micrometer-registry-otlp", version.ref = "micrometerVersion" }
 
 # MyBatis
 mybatis = { module = "org.mybatis:mybatis", version.ref = "mybatisVersion" }
@@ -453,9 +456,11 @@ springCore = ["spring-aop", "spring-context", "spring-tx", "spring-web", "spring
 springBootDevtools = ["spring-boot-devtools"]
 springBootAnnotationProcessor = ["spring-boot-configuration-processor"]
 springBootCore = ["spring-boot", "spring-boot-autoconfigure", "spring-security-core", "spring-security-oauth2-jose"]
-springBootCoreStarter = ["spring-boot-starter-aspectj", "spring-boot-starter-opentelemetry", "spring-boot-starter-actuator", "spring-boot-starter-thymeleaf", "spring-boot-starter-mail", "spring-boot-starter-validation", "spring-boot-starter-jackson", "spring-boot-starter"]
-springBootServletStarter = ["spring-boot-starter-aspectj", "spring-boot-starter-opentelemetry", "spring-boot-starter-actuator", "spring-boot-starter-thymeleaf", "spring-boot-starter-mail", "spring-boot-starter-validation", "spring-boot-starter-jackson", "spring-boot-starter-webmvc"]
-springBootReactiveStarter = ["spring-boot-starter-aspectj", "spring-boot-starter-opentelemetry", "spring-boot-starter-actuator", "spring-boot-starter-thymeleaf", "spring-boot-starter-mail", "spring-boot-starter-validation", "spring-boot-starter-jackson", "spring-boot-starter-webflux"]
+springBootCoreStarter = ["spring-boot-starter-aspectj", "spring-boot-starter-thymeleaf", "spring-boot-starter-mail", "spring-boot-starter-validation", "spring-boot-starter-jackson", "spring-boot-starter"]
+springBootServletStarter = ["spring-boot-starter-aspectj", "spring-boot-starter-thymeleaf", "spring-boot-starter-mail", "spring-boot-starter-validation", "spring-boot-starter-jackson", "spring-boot-starter-webmvc"]
+springBootReactiveStarter = ["spring-boot-starter-aspectj", "spring-boot-starter-thymeleaf", "spring-boot-starter-mail", "spring-boot-starter-validation", "spring-boot-starter-jackson", "spring-boot-starter-webflux"]
+springBootOtlpCore = ["micrometer-registry-otlp"]
+springBootOtlpStarter = ["spring-boot-starter-opentelemetry", "spring-boot-starter-actuator", ]
 springBootShellStarter = ["spring-boot-starter", "spring-boot-starter-shell"]
 springBootAdminClientStarter = ["spring-boot-admin-starter-client"]
 springBootAdminServerStarter = ["spring-boot-admin-starter-server"]

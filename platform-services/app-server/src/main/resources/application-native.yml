@@ -77,6 +77,39 @@ spring:
 ### --------------------------------------------------------------------------------------------------------------------
 ### Spring Extension Config
 ### --------------------------------------------------------------------------------------------------------------------
+management:
+    logging:
+        export:
+            enabled: true
+            otlp:
+                enabled: true
+    tracing:
+        sampling:
+            probability: 1.0
+    opentelemetry:
+        enabled: true
+        otlp:
+            endpoint: https://wdev.cc/devops/console/api/default
+            headers:
+                Authorization: "Basic ZGVmYXVsdDpvMm9pX3ExUjhvdUdkSElITGFPYTZuUE40eXBOY1BVRzRlVEhJ"
+        logging:
+            export:
+                otlp:
+                    endpoint: https://wdev.cc/devops/console/api/default/v1/logs
+        tracing:
+            export:
+                otlp:
+                    endpoint: https://wdev.cc/devops/console/api/default/v1/traces
+    otlp:
+        metrics:
+            export:
+                enabled: true
+                url: https://wdev.cc/devops/console/api/default/v1/metrics
+                headers:
+                    Authorization: "Basic ZGVmYXVsdDpvMm9pX3ExUjhvdUdkSElITGFPYTZuUE40eXBOY1BVRzRlVEhJ"
+### --------------------------------------------------------------------------------------------------------------------
+### Spring Extension Config
+### --------------------------------------------------------------------------------------------------------------------
 springdoc:
     api-docs:
         enabled: true
@@ -109,6 +142,7 @@ platform:
         enabled: true
     ai:
         enabled: true
+        fallback-enabled: true
         providers:
             deepseek:
                 enabled: true
@@ -122,7 +156,7 @@ platform:
                     api-key: ${DASHSCOPE_API_KEY}
                     base-url: https://dashscope.aliyuncs.com/compatible-mode/v1
                 chat:
-                    name: deepseek-v4-flash
+                    name: deepseek-v4.1-flash
                 embedding:
                     name: text-embedding-v4
             aliyun:
@@ -131,7 +165,7 @@ platform:
                     api-key: ${DASHSCOPE_API_KEY}
                     base-url: https://dashscope.aliyuncs.com/compatible-mode/v1
                 chat:
-                    name: deepseek-v4-flash
+                    name: deepseek-v4.1-flash
                 embedding:
                     name: text-embedding-v4
                 image:
@@ -145,7 +179,7 @@ platform:
                 commons:
                     api-key: ${HUNYUAN_API_KEY}
                 chat:
-                    name: deepseek-v4-flash
+                    name: deepseek-v4.1-flash
             orcarouter:
                 enabled: true
                 commons:
@@ -159,7 +193,7 @@ platform:
                 elasticsearch:
                     enabled: true
                 pgvector:
-                    enabled: true
+                    enabled: false
         agent:
             enabled: true
             agents:

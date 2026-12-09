@@ -9,6 +9,7 @@ dependencies {
     api(libs.bundles.baseApacheCommons)
     api(libs.bundles.springCore)
     api(libs.bundles.springBootCore)
+    api(libs.bundles.springBootOtlpCore)
     api(libs.bundles.http)
     api(libs.bundles.database)
     api(libs.bundles.json)
