@@ -5,7 +5,7 @@ springShellVersion = "4.0.4"
 springCloudVersion = "2026.0.0"
 springDependencyManagementVersion = "1.1.7"
 springDocVersion = "3.2.1"
-springBootAdminVersion = "4.1.6"
+springBootAdminVersion = "4.2.0"
 springAiVersion = "2.1.0"
 springAiAgentVersion = "0.8.0"
 springAiAgentUtilsVersion = "0.14.0"
@@ -14,7 +14,7 @@ embabelAgentVersion = "1.5.5"
 grpcVersion = "1.85.1"
 nettyVersion = "4.2.21.Final"
 cosidVersion = "5.1.0"
-redissonVersion = "4.8.0"
+redissonVersion = "4.9.0"
 kotlinVersion = "2.5.0"
 groovyVersion = "6.0.1"
 hutoolVersion = "5.8.48"
@@ -256,7 +256,7 @@ netty-codec-http = { module = "io.netty:netty-codec-http", version.ref = "nettyV
 jedis = { module = "redis.clients:jedis" }
 redisson = { module = "org.redisson:redisson", version.ref = "redissonVersion" }
 redisson-spring-cache = { module = "org.redisson:redisson-spring-cache", version.ref = "redissonVersion" }
-redisson-spring-data = { module = "org.redisson:redisson-spring-data-41", version.ref = "redissonVersion" }
+redisson-spring-data = { module = "org.redisson:redisson-spring-data-42", version.ref = "redissonVersion" }
 redisson-spring-boot-starter = { module = "org.redisson:redisson-spring-boot-starter", version.ref = "redissonVersion" }
 cosid-bom = { module = "me.ahoo.cosid:cosid-bom", version.ref = "cosidVersion" }
 cosid-core = { module = "me.ahoo.cosid:cosid-core", version.ref = "cosidVersion" }
