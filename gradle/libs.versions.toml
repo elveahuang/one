@@ -18,8 +18,8 @@ redissonVersion = "4.9.0"
 kotlinVersion = "2.5.0"
 groovyVersion = "6.0.1"
 hutoolVersion = "5.8.48"
-awsSdkVersion = "2.59.2"
-wxJavaVersion = "4.8.6.B"
+awsSdkVersion = "2.60.0"
+wxJavaVersion = "4.8.7.B"
 mockitoVersion = "5.24.0"
 seleniumVersion = "4.54.0"
 mybatisVersion = "3.5.19"
@@ -34,7 +34,7 @@ okhttpVersion = "5.5.1"
 retrofitVersion = "3.0.0"
 tikaVersion = "4.2.0"
 poiVersion = "6.0.0"
-luceneVersion = "10.6.0"
+luceneVersion = "10.6.1"
 javaJwtVersion = "4.6.2"
 jsoupVersion = "1.24.1"
 asmVersion = "9.11.1"
@@ -68,10 +68,10 @@ commonsTextVersion = "1.15.0"
 commonsLangVersion = "3.22.0"
 commonsCompressVersion = "1.28.0"
 commonsCollectionsVersion = "4.6.0"
-dashscopeSdkJavaVersion = "2.23.6"
-openaiJavaVersion = "4.107.0"
-anthropicJavaVersion = "3.10.0"
-ognlVersion = "3.4.17"
+dashscopeSdkJavaVersion = "2.23.8"
+openaiJavaVersion = "4.119.0"
+anthropicJavaVersion = "3.17.0"
+ognlVersion = "3.4.18"
 
 [plugins]
 spring-dependency-management = { id = "io.spring.dependency-management", version.ref = "springDependencyManagementVersion" }
@@ -316,8 +316,8 @@ tencentcloud-sdk-java-asr = { module = "com.tencentcloudapi:tencentcloud-sdk-jav
 oapi-sdk = { module = "com.larksuite.oapi:oapi-sdk", version = "2.9.0" }
 openai-java = { module = "com.openai:openai-java", version.ref = "openaiJavaVersion" }
 anthropic-java = { module = "com.anthropic:anthropic-java", version.ref = "anthropicJavaVersion" }
-telegrambots-client = { module = "org.telegram:telegrambots-client", version = "10.3.0" }
-telegrambots-abilities = { module = "org.telegram:telegrambots-abilities", version = "10.3.0" }
+telegrambots-client = { module = "org.telegram:telegrambots-client", version = "10.4.0" }
+telegrambots-abilities = { module = "org.telegram:telegrambots-abilities", version = "10.4.0" }
 
 jakarta-annotation = { module = "jakarta.annotation:jakarta.annotation-api" }
 jakarta-validation = { module = "jakarta.validation:jakarta.validation-api" }
