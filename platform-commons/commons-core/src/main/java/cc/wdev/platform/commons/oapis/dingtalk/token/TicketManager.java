@@ -7,9 +7,11 @@ import cc.wdev.platform.commons.oapis.dingtalk.config.AppConfig;
 import cc.wdev.platform.commons.utils.StringUtils;
 import com.aliyun.dingtalkoauth2_1_0.Client;
 import com.aliyun.dingtalkoauth2_1_0.models.CreateJsapiTicketHeaders;
+import com.aliyun.dingtalkoauth2_1_0.models.CreateJsapiTicketRequest;
 import com.aliyun.dingtalkoauth2_1_0.models.CreateJsapiTicketResponse;
 import com.aliyun.teautil.models.RuntimeOptions;
 
+import java.util.Map;
 import java.util.concurrent.TimeUnit;
 
 /**
@@ -54,9 +56,10 @@ public class TicketManager {
 
     private CreateJsapiTicketResponse get(AppConfig config) throws Exception {
         Client client = new Client(config.getConfig());
-        CreateJsapiTicketHeaders createJsapiTicketHeaders = new CreateJsapiTicketHeaders();
-        createJsapiTicketHeaders.xAcsDingtalkAccessToken = GlobalTokenManager.getTokenManager().getAccessToken(config);
-        CreateJsapiTicketResponse response = client.createJsapiTicketWithOptions(createJsapiTicketHeaders, new RuntimeOptions());
+        CreateJsapiTicketHeaders headers = new CreateJsapiTicketHeaders();
+        headers.xAcsDingtalkAccessToken = GlobalTokenManager.getTokenManager().getAccessToken(config);
+        CreateJsapiTicketRequest request = CreateJsapiTicketRequest.build(Map.of());
+        CreateJsapiTicketResponse response = client.createJsapiTicketWithOptions(request, headers, new RuntimeOptions());
         if (response.getStatusCode() != 200) {
             throw new Exception("obtain internal app access token failure");
         }
