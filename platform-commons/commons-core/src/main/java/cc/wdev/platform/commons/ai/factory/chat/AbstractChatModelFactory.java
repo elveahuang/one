@@ -30,7 +30,7 @@ public abstract class AbstractChatModelFactory implements ChatModelFactory {
     @Override
     public ChatClient getChatClient(ModelConfig config) {
         log.info("Create ChatClient: {}", config.getName());
-        return ChatClient.builder(this.getModel(config)).build();
+        return ChatClient.builder(getModel(config)).build();
     }
 
 }

@@ -20,6 +20,7 @@ import org.springframework.ai.session.EventType;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 import static cc.wdev.platform.commons.data.mybatis.utils.MyBatisPlusUtils.getMyBatisPlusPage;
@@ -153,10 +154,39 @@ public class AiSessionEventServiceImpl
     }
 
     /**
-     * @see AiSessionEventService#hasEventSince(String, java.time.LocalDateTime)
+     * @see AiSessionEventService#hasEvent(String)
      */
     @Override
-    public boolean hasEventSince(String sessionId, java.time.LocalDateTime since) {
+    public boolean hasEvent(String sessionId) {
+        if (ObjectUtils.isEmpty(sessionId)) {
+            return false;
+        }
+        return this.lambdaQueryWrapper()
+            .eq(AiSessionEventEntity::getSessionId, sessionId)
+            .eq(AiSessionEventEntity::getActive, ActiveTypeEnum.ENABLED.getValue())
+            .exists();
+    }
+
+    /**
+     * @see AiSessionEventService#hasMessageEvent(String)
+     */
+    @Override
+    public boolean hasMessageEvent(String sessionId) {
+        if (ObjectUtils.isEmpty(sessionId)) {
+            return false;
+        }
+        return this.lambdaQueryWrapper()
+            .eq(AiSessionEventEntity::getSessionId, sessionId)
+            .eq(AiSessionEventEntity::getEventType, EventType.MESSAGE.name())
+            .eq(AiSessionEventEntity::getActive, ActiveTypeEnum.ENABLED.getValue())
+            .exists();
+    }
+
+    /**
+     * @see AiSessionEventService#hasEventSince(String, LocalDateTime)
+     */
+    @Override
+    public boolean hasEventSince(String sessionId, LocalDateTime since) {
         if (ObjectUtils.isEmpty(sessionId) || since == null) {
             return false;
         }

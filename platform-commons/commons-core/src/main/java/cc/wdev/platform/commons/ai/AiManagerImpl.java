@@ -11,6 +11,7 @@ import cc.wdev.platform.commons.ai.factory.chat.ChatModelFactory;
 import cc.wdev.platform.commons.ai.factory.embedding.EmbeddingModelFactory;
 import cc.wdev.platform.commons.ai.factory.vectorstore.VectorStoreFactory;
 import cc.wdev.platform.commons.ai.model.ModelConfig;
+import cc.wdev.platform.commons.ai.tools.CustomToolCallbackResolver;
 import cc.wdev.platform.commons.ai.utils.AiUtils;
 import cc.wdev.platform.commons.constants.GlobalConstants;
 import cc.wdev.platform.commons.enums.BaseEnum;
@@ -30,13 +31,18 @@ import org.springaicommunity.agent.tools.task.TaskTool;
 import org.springaicommunity.agent.tools.task.claude.ClaudeSubagentReferences;
 import org.springaicommunity.agent.tools.task.claude.ClaudeSubagentType;
 import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.ai.chat.client.advisor.ToolCallingAdvisor;
 import org.springframework.ai.chat.client.advisor.api.Advisor;
+import org.springframework.ai.chat.client.advisor.api.BaseAdvisor;
 import org.springframework.ai.chat.client.advisor.vectorstore.QuestionAnswerAdvisor;
 import org.springframework.ai.chat.model.ChatModel;
 import org.springframework.ai.embedding.EmbeddingModel;
+import org.springframework.ai.model.tool.DefaultToolCallingManager;
+import org.springframework.ai.model.tool.ToolCallingManager;
 import org.springframework.ai.rag.advisor.RetrievalAugmentationAdvisor;
 import org.springframework.ai.session.SessionService;
 import org.springframework.ai.tool.ToolCallback;
+import org.springframework.ai.tool.execution.DefaultToolExecutionExceptionProcessor;
 import org.springframework.ai.tool.resolution.ToolCallbackResolver;
 import org.springframework.ai.transformer.splitter.TextSplitter;
 import org.springframework.ai.vectorstore.VectorStore;
@@ -556,6 +562,30 @@ public class AiManagerImpl implements AiManager {
     // ------------------------------------------------------------------------
     // Agent Utils
     // ------------------------------------------------------------------------
+
+    /**
+     * @see AiManager#applyBaseTools(ChatClient.Builder)
+     */
+    @Override
+    public void applyBaseTools(ChatClient.Builder builder) {
+        // 已注册工具执行抛出异常时，不直接中断请求而时把异常返回给大模型
+        DefaultToolExecutionExceptionProcessor processor = DefaultToolExecutionExceptionProcessor.builder().alwaysThrow(false).build();
+
+        // 使用自定义的ToolCallbackResolver来构建ToolCallingManager
+        // 避免大模型产生幻觉时把Skill里面的特定标记误解成Tool
+        ToolCallbackResolver resolver = new CustomToolCallbackResolver(this.toolCallbackResolver.getIfAvailable());
+
+        ToolCallingManager manager = DefaultToolCallingManager.builder()
+            .toolCallbackResolver(resolver)
+            .resolutionFallbackEnabled(true)
+            .toolExecutionExceptionProcessor(processor)
+            .build();
+
+        builder.defaultAdvisors(ToolCallingAdvisor.builder()
+            .toolCallingManager(manager)
+            .advisorOrder(BaseAdvisor.HIGHEST_PRECEDENCE + 300)
+            .build());
+    }
 
     /**
      * @see AiManager#applyAgentTool(ChatClient.Builder)

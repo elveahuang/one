@@ -33,6 +33,7 @@ import org.springframework.ai.chat.messages.UserMessage;
 import org.springframework.ai.chat.model.ChatModel;
 import org.springframework.ai.session.SessionService;
 import org.springframework.ai.tool.ToolCallbackProvider;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Service;
 import reactor.core.publisher.Flux;
@@ -55,6 +56,13 @@ public class AiChatApiImpl implements AiChatApi {
 
     private static final int TITLE_MAX_LENGTH = 30;
 
+    /**
+     * 是否启用 AskUserQuestionTool 阻塞式提问。
+     * 当前交互已切换为 json-render Select 卡，默认关闭；需要回退时可配置为 true。
+     */
+    @Value("${platform.ai.assessment.ask-user-question-enabled:false}")
+    private boolean askUserQuestionEnabled;
+
     private final AiManager aiManager;
 
     private final AiHelper aiHelper;
@@ -66,8 +74,6 @@ public class AiChatApiImpl implements AiChatApi {
     private final AiKbApi aiKbApi;
 
     private final AiMcpApi aiMcpApi;
-
-    private final AiSessionApi aiSessionApi;
 
     private final SessionService sessionService;
 
@@ -213,9 +219,14 @@ public class AiChatApiImpl implements AiChatApi {
     private ChatClient getDefaultChatClient(SimpleChatRequest request) {
         ChatClient.Builder builder = ChatClient.builder(this.aiManager.getChatModel());
 
+        // 基础工具
+        this.aiManager.applyBaseTools(builder);
+
         if (CollectionUtils.isNotEmpty(request.getToolNames())) {
-            // 首先增加提问工具
-            this.applyQuestionTool(builder, request);
+            // 提问工具已切换为 json-render Select 卡，默认不注册 AskUserQuestionTool
+            if (this.askUserQuestionEnabled) {
+                this.applyQuestionTool(builder, request);
+            }
             // 然后再增加指定工具
             this.aiManager.applyTools(builder, request.getToolNames());
         }
@@ -236,10 +247,6 @@ public class AiChatApiImpl implements AiChatApi {
 
     /**
      * 获取模型对话的ChatClient
-     * <p>
-     * advisor 链与 {@link #getDefaultChatClient} 保持一致：漏挂 base advisors 会导致
-     * 会话消息完全不落库（流式出字正常但 message-list 查不到记录），漏挂提问工具会让
-     * 前端提问卡在 CHAT 模式下失效。
      */
     private ChatClient getChatClientByModel(SimpleChatRequest request) {
         AiModelVo modelVo = this.aiModelApi.getAiModel(GetRequest.of(request.getModelId(), request.getModelCode()));
@@ -252,25 +259,7 @@ public class AiChatApiImpl implements AiChatApi {
             .baseUrl(modelVo.getBaseUrl())
             .apiKey(modelVo.getApiKey())
             .build());
-
-        ChatClient.Builder builder = ChatClient.builder(model);
-        if (CollectionUtils.isNotEmpty(request.getToolNames())) {
-            this.applyQuestionTool(builder, request);
-            this.aiManager.applyTools(builder, request.getToolNames());
-        }
-        if (request.getWithAgentEnabled()) {
-            this.aiManager.applyAgentTool(builder);
-        }
-        if (request.getWithSession()) {
-            this.aiManager.applyBaseAdvisors(builder);
-        }
-        if (request.getWithMemory()) {
-            this.aiManager.applyMemoryAdvisor(builder, builder.clone());
-        }
-        if (request.getWithRag()) {
-            this.aiManager.applyRagAdvisors(builder);
-        }
-        return builder.build();
+        return ChatClient.builder(model).build();
     }
 
     /**
@@ -296,9 +285,12 @@ public class AiChatApiImpl implements AiChatApi {
             .build());
 
         ChatClient.Builder builder = ChatClient.builder(model);
+        this.aiManager.applyBaseTools(builder);
         this.aiManager.applyTools(builder, agent.getToolNames());
         this.applyMcpTools(builder, agent.getMcpServerIds());
-        this.applyQuestionTool(builder, request);
+        if (this.askUserQuestionEnabled) {
+            this.applyQuestionTool(builder, request);
+        }
         this.aiManager.applyAgentTool(builder);
         this.aiManager.applyBaseAdvisors(builder);
         // 长期记忆整理使用干净的克隆构建，避免 dream 客户端带上全部工具与 RAG（与默认链路保持一致）

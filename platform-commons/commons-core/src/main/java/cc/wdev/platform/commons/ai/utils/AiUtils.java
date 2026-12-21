@@ -16,7 +16,10 @@ import cc.wdev.platform.commons.ai.ui.UiComponentManager;
 import cc.wdev.platform.commons.ai.ui.UiOutputConverter;
 import cc.wdev.platform.commons.ai.ui.UiResponse;
 import cc.wdev.platform.commons.core.tenant.TenantContext;
-import cc.wdev.platform.commons.utils.*;
+import cc.wdev.platform.commons.utils.CollectionUtils;
+import cc.wdev.platform.commons.utils.GsonUtils;
+import cc.wdev.platform.commons.utils.SecurityUtils;
+import cc.wdev.platform.commons.utils.StringUtils;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.collections4.MapUtils;
 import org.jetbrains.annotations.NotNull;
@@ -137,13 +140,9 @@ public abstract class AiUtils {
      */
     public static ChatClient.ChatClientRequestSpec processChatSpec(ChatClient chatClient, SimpleChatRequest request) {
         Map<String, Object> params = new HashMap<>();
-        params.put(CHAT_CONTEXT_SESSION, StringUtils.nvl(request.getConversationId()));
+        params.put(CHAT_CONTEXT_SESSION, request.getConversationId());
         params.put(CHAT_CONTEXT_USER_ID, StringUtils.nvl(String.valueOf(SecurityUtils.getUid()), String.valueOf(request.getUserId())));
-        // tenantId 前端不传（只在请求头 x-tenant-id 携带），需回落到当前租户上下文；
-        // toolContext 内部用 Assert.noNullElements 校验，任何 null 值都会抛
-        // IllegalArgumentException: context values cannot contain null elements
-        Long tenantId = ObjectUtils.isValidId(request.getTenantId()) ? request.getTenantId() : TenantContext.getTenantId();
-        params.put(CHAT_CONTEXT_TENANT_ID, tenantId == null ? 0L : tenantId);
+        params.put(CHAT_CONTEXT_TENANT_ID, request.getTenantId());
         params.put(CHAT_CONTEXT_CHAT_BIZ_TYPE, StringUtils.nvl(request.getBizType()));
         params.put(CHAT_CONTEXT_CHAT_TYPE, StringUtils.nvl(request.getChatType()));
         params.put(CHAT_CONTEXT_AGENT_CODE, StringUtils.nvl(request.getAgentCode()));
@@ -151,14 +150,8 @@ public abstract class AiUtils {
         params.put(CHAT_CONTEXT_KB_CODE, StringUtils.nvl(request.getKbCode()));
         // 合入业务扩展参数（如 externalInd）；固定上下文 key 优先，防止外部参数覆盖安全字段
         if (request.getParams() != null) {
-            request.getParams().forEach((key, value) -> {
-                if (key != null && value != null) {
-                    params.putIfAbsent(key, value);
-                }
-            });
+            request.getParams().forEach(params::putIfAbsent);
         }
-        // toolContext 不接受 null value，兜底剔除（外部扩展参数可能带入 null）
-        params.values().removeIf(Objects::isNull);
 
         ChatClient.ChatClientRequestSpec spec = chatClient.prompt().toolContext(params).advisors(a -> {
             a.params(params);
@@ -170,7 +163,12 @@ public abstract class AiUtils {
             if (StringUtils.isNotEmpty(preferredSkill)) {
                 String skillHint = END_LINE + "【本轮快捷入口路由提示】用户通过快捷能力入口发起请求（code=" + preferredSkill
                     + "）。若该 code 对应已有 Skill 名称，请优先通过 SkillsTool 加载该 Skill 执行；"
-                    + "若该 code 属于场景编码，请加载 general-competency-assessment Skill 并调用 getCompetencyAssessmentByCode(scenarioCode=\""
+                    + "若该 code 属于场景编码：先调用 getMyAssessmentScenarios(scenarioCode=\"" + preferredSkill
+                    + "\") 校验学员是否在可用范围内；"
+                    + "SCN-MANAGER → 加载 management-competency-assessment（按管理课程出题）；"
+                    + "SCN-GENERAL → 加载 general-competency-assessment 并按模式 A 执行（固定 18 题题库），"
+                    + "需要能力标签/课程时调用 getCompetencyAssessmentByCode(scenarioCode=\"SCN-GENERAL\")；"
+                    + "其他场景 code → 加载 general-competency-assessment 并按模式 B 调用 getCompetencyAssessmentByCode(scenarioCode=\""
                     + preferredSkill + "\")。";
                 baseSystemPrompt = baseSystemPrompt + skillHint;
             }
@@ -185,6 +183,9 @@ public abstract class AiUtils {
         // 温度参数
         if (request.getTemperature() != null && request.getTemperature() > 0) {
             spec = spec.options(ChatOptions.builder().temperature(request.getTemperature().doubleValue()));
+        } else {
+            // 后续可以增加一个系统全局配置项统一设置
+            spec = spec.options(ChatOptions.builder().temperature(0.2));
         }
         return spec;
     }
@@ -398,9 +399,9 @@ public abstract class AiUtils {
 
     public static List<Advisor> getSessionAdvisor(SessionService sessionService) {
         return SessionAdvisors.builder(sessionService)
-            .compaction(new TurnCountTrigger(20), WindowCompactionStrategy.builder().lastTurns(10).build())
+            .compaction(new TurnCountTrigger(80), WindowCompactionStrategy.builder().lastTurns(40).build())
             .asyncCompaction(true)
-            .memory(memory -> memory.eventFilter(EventFilter.lastN(50)))
+            .memory(memory -> memory.eventFilter(EventFilter.lastN(100)))
             .build();
     }
 

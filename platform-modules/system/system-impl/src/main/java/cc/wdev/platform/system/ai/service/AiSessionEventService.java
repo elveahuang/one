@@ -6,6 +6,7 @@ import cc.wdev.platform.system.ai.domain.request.AiSessionEventRequest;
 import cc.wdev.platform.system.ai.domain.vo.AiSessionEventVo;
 import org.springframework.data.domain.Page;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 /**
@@ -49,8 +50,18 @@ public interface AiSessionEventService extends CachingEntityService<AiSessionEve
     Page<AiSessionEventVo> findCurrent(AiSessionEventRequest request);
 
     /**
+     * 判断会话是否存在事件记录
+     */
+    boolean hasEvent(String sessionId);
+
+    /**
+     * 判断会话是否存在真实对话消息记录（仅统计 MESSAGE 事件，排除 GREETING 等合成事件）
+     */
+    boolean hasMessageEvent(String sessionId);
+
+    /**
      * 判断会话在指定时间之后是否已有事件（包含普通消息和开场白）
      */
-    boolean hasEventSince(String sessionId, java.time.LocalDateTime since);
+    boolean hasEventSince(String sessionId, LocalDateTime since);
 
 }

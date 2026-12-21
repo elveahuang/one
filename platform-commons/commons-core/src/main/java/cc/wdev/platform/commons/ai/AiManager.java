@@ -238,6 +238,11 @@ public interface AiManager {
     // ------------------------------------------------------------------------
 
     /**
+     * 增加自定义的工具管理器
+     */
+    void applyBaseTools(ChatClient.Builder builder);
+
+    /**
      * 增加子智能体和能力的支持
      */
     void applyAgentTool(ChatClient.Builder builder);
