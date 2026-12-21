@@ -6,12 +6,12 @@ import cc.wdev.platform.commons.ai.domain.request.SimpleRerankRequest;
 import cc.wdev.platform.commons.ai.domain.response.SimpleRerankResponse;
 import cc.wdev.platform.commons.ai.enums.AiServiceProvider;
 import cc.wdev.platform.commons.ai.service.ModelService;
-import com.alibaba.dashscope.exception.ApiException;
-import com.alibaba.dashscope.exception.InputRequiredException;
-import com.alibaba.dashscope.exception.NoApiKeyException;
-import com.alibaba.dashscope.rerank.TextReRank;
-import com.alibaba.dashscope.rerank.TextReRankParam;
-import com.alibaba.dashscope.rerank.TextReRankResult;
+import cc.wdev.platform.commons.ai.utils.AiDashScopeUtils;
+import com.alibaba.dashscope.DashScopeClient;
+import com.alibaba.dashscope.errors.DashScopeException;
+import com.alibaba.dashscope.types.rerank.RerankCreateParams;
+import com.alibaba.dashscope.types.rerank.RerankResponse;
+import jakarta.annotation.PreDestroy;
 
 import static cc.wdev.platform.commons.ai.utils.AiUtils.resolveRerankModelConfig;
 
@@ -22,8 +22,11 @@ import static cc.wdev.platform.commons.ai.utils.AiUtils.resolveRerankModelConfig
  */
 public class DashScopeRerankModelService extends AbstractRerankModelService {
 
+    private final DashScopeClient client;
+
     public DashScopeRerankModelService(ModelCommonsConfig commonsConfig, ModelRerankConfig modelConfig) {
         super(resolveRerankModelConfig(commonsConfig, modelConfig));
+        this.client = AiDashScopeUtils.createClient(this.config);
     }
 
     /**
@@ -38,29 +41,31 @@ public class DashScopeRerankModelService extends AbstractRerankModelService {
      * @see RerankModelService#call(SimpleRerankRequest)
      */
     @Override
-    public SimpleRerankResponse<TextReRankResult> call(SimpleRerankRequest request) {
-        SimpleRerankResponse<TextReRankResult> response = new SimpleRerankResponse<>();
+    public SimpleRerankResponse<RerankResponse> call(SimpleRerankRequest request) {
+        SimpleRerankResponse<RerankResponse> response = new SimpleRerankResponse<>();
         try {
-            TextReRankParam param = TextReRankParam.builder()
-                .apiKey(this.config.getApiKey())
+            RerankCreateParams.Builder builder = RerankCreateParams.builder()
                 .model(this.config.getName())
                 .query(request.getQuery())
                 .documents(request.getDocuments())
-                .returnDocuments(false)
-                .build();
+                .returnDocuments(false);
             if (request.getTopN() != null && request.getTopN() > 0) {
-                param.setTopN(request.getTopN());
+                builder.topN(request.getTopN());
             }
 
-            TextReRank textReRank = new TextReRank();
-            TextReRankResult result = textReRank.call(param);
+            RerankResponse result = this.client.rerank().create(builder.build());
 
             response.setRequestId(result.getRequestId());
             response.setResult(result);
-        } catch (ApiException | NoApiKeyException | InputRequiredException e) {
-            throw new RuntimeException(e.getMessage());
+        } catch (DashScopeException e) {
+            throw new RuntimeException(e.getMessage(), e);
         }
         return response;
+    }
+
+    @PreDestroy
+    public void close() {
+        this.client.close();
     }
 
 }

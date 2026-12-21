@@ -7,8 +7,8 @@ import cc.wdev.platform.commons.ai.model.ModelConfig;
 import cc.wdev.platform.commons.ai.service.rerank.RerankModelService;
 import cc.wdev.platform.commons.utils.CollectionUtils;
 import cc.wdev.platform.commons.utils.StringUtils;
-import com.alibaba.dashscope.rerank.TextReRankOutput;
-import com.alibaba.dashscope.rerank.TextReRankResult;
+import com.alibaba.dashscope.types.rerank.RerankResponse;
+import com.alibaba.dashscope.types.rerank.RerankResult;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.document.Document;
 
@@ -53,11 +53,11 @@ public class DefaultDocumentReranker implements DocumentReranker {
                 .build();
 
             SimpleRerankResponse<?> response = this.rerankModelService.call(request);
-            if (response == null || !(response.getResult() instanceof TextReRankResult result)
-                || result.getOutput() == null || CollectionUtils.isEmpty(result.getOutput().getResults())) {
+            if (response == null || !(response.getResult() instanceof RerankResponse result)
+                || CollectionUtils.isEmpty(result.getResults())) {
                 return documents;
             }
-            return this.applyResult(result.getOutput().getResults(), documents);
+            return this.applyResult(result.getResults(), documents);
         } catch (Exception e) {
             log.warn("Rerank failed, fallback to original order, model={}",
                 this.modelConfig != null ? this.modelConfig.getName() : null, e);
@@ -65,14 +65,10 @@ public class DefaultDocumentReranker implements DocumentReranker {
         }
     }
 
-    private List<Document> applyResult(List<TextReRankOutput.Result> results, List<Document> documents) {
+    private List<Document> applyResult(List<RerankResult> results, List<Document> documents) {
         List<RerankScore> scores = new ArrayList<>(results.size());
-        for (TextReRankOutput.Result result : results) {
-            if (result.getIndex() == null) {
-                continue;
-            }
-            scores.add(new RerankScore(result.getIndex(),
-                result.getRelevanceScore() != null ? result.getRelevanceScore() : 0d));
+        for (RerankResult result : results) {
+            scores.add(new RerankScore(result.getIndex(), result.getRelevanceScore()));
         }
         scores.sort(Comparator.comparingDouble(RerankScore::score).reversed());
 

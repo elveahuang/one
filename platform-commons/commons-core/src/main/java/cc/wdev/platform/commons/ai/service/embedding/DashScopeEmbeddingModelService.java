@@ -6,11 +6,12 @@ import cc.wdev.platform.commons.ai.domain.request.SimpleEmbeddingRequest;
 import cc.wdev.platform.commons.ai.domain.response.SimpleEmbeddingResponse;
 import cc.wdev.platform.commons.ai.enums.AiServiceProvider;
 import cc.wdev.platform.commons.ai.service.ModelService;
-import com.alibaba.dashscope.embeddings.TextEmbedding;
-import com.alibaba.dashscope.embeddings.TextEmbeddingParam;
-import com.alibaba.dashscope.embeddings.TextEmbeddingResult;
-import com.alibaba.dashscope.exception.ApiException;
-import com.alibaba.dashscope.exception.NoApiKeyException;
+import cc.wdev.platform.commons.ai.utils.AiDashScopeUtils;
+import com.alibaba.dashscope.DashScopeClient;
+import com.alibaba.dashscope.errors.DashScopeException;
+import com.alibaba.dashscope.types.embeddings.EmbeddingCreateParams;
+import com.alibaba.dashscope.types.embeddings.EmbeddingResponse;
+import jakarta.annotation.PreDestroy;
 
 import static cc.wdev.platform.commons.ai.utils.AiUtils.resolveEmbeddingModelConfig;
 
@@ -19,8 +20,11 @@ import static cc.wdev.platform.commons.ai.utils.AiUtils.resolveEmbeddingModelCon
  */
 public class DashScopeEmbeddingModelService extends AbstractEmbeddingModelService {
 
+    private final DashScopeClient client;
+
     public DashScopeEmbeddingModelService(ModelCommonsConfig commonsConfig, ModelEmbeddingConfig modelConfig) {
         super(resolveEmbeddingModelConfig(commonsConfig, modelConfig));
+        this.client = AiDashScopeUtils.createClient(this.config);
     }
 
     /**
@@ -35,24 +39,27 @@ public class DashScopeEmbeddingModelService extends AbstractEmbeddingModelServic
      * @see EmbeddingModelService#call(SimpleEmbeddingRequest)
      */
     @Override
-    public SimpleEmbeddingResponse<TextEmbeddingResult> call(SimpleEmbeddingRequest request) {
-        SimpleEmbeddingResponse<TextEmbeddingResult> response = new SimpleEmbeddingResponse<>();
+    public SimpleEmbeddingResponse<EmbeddingResponse> call(SimpleEmbeddingRequest request) {
+        SimpleEmbeddingResponse<EmbeddingResponse> response = new SimpleEmbeddingResponse<>();
         try {
-            TextEmbeddingParam param = TextEmbeddingParam.builder()
-                .apiKey(this.config.getApiKey())
+            EmbeddingCreateParams param = EmbeddingCreateParams.builder()
                 .model(this.config.getName())
                 .texts(request.getTexts())
                 .build();
 
-            TextEmbedding textEmbedding = new TextEmbedding();
-            TextEmbeddingResult result = textEmbedding.call(param);
+            EmbeddingResponse result = this.client.embeddings().create(param);
 
             response.setRequestId(result.getRequestId());
             response.setResult(result);
-        } catch (ApiException | NoApiKeyException e) {
-            throw new RuntimeException(e.getMessage());
+        } catch (DashScopeException e) {
+            throw new RuntimeException(e.getMessage(), e);
         }
         return response;
+    }
+
+    @PreDestroy
+    public void close() {
+        this.client.close();
     }
 
 }

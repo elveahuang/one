@@ -7,16 +7,14 @@ import cc.wdev.platform.commons.ai.config.ModelProviderConfig;
 import cc.wdev.platform.commons.ai.enums.AiModelProvider;
 import cc.wdev.platform.commons.ai.service.ModelService;
 import cc.wdev.platform.commons.ai.service.audio.DashScopeTranscriptionModelService;
-import cc.wdev.platform.commons.ai.service.audio.HunYuanTranscriptionModelService;
 import cc.wdev.platform.commons.ai.service.chat.OpenAiChatModelService;
 import cc.wdev.platform.commons.ai.service.embedding.DashScopeEmbeddingModelService;
 import cc.wdev.platform.commons.ai.service.image.DashScopeImageModelService;
-import cc.wdev.platform.commons.ai.service.image.HunYuanImageModelService;
 import cc.wdev.platform.commons.ai.service.rerank.DashScopeRerankModelService;
 import cc.wdev.platform.commons.ai.utils.AiUtils;
 import cc.wdev.platform.commons.autoconfigure.ai.properties.AiProperties;
 import cc.wdev.platform.commons.utils.StringUtils;
-import com.alibaba.dashscope.rerank.TextReRank;
+import com.alibaba.dashscope.DashScopeClient;
 import com.openai.client.OpenAIClient;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.autoconfigure.AutoConfiguration;
@@ -72,15 +70,6 @@ public class AiServiceAutoConfiguration {
         return new DashScopeTranscriptionModelService(providerConfig.getCommons(), providerConfig.getTranscription());
     }
 
-    @Bean
-    @ConditionalOnMissingBean
-    public HunYuanTranscriptionModelService hunYuanTranscriptionModelService(AiConfig config) {
-        ModelProviderConfig providerConfig = AiUtils.resolveModelProviderConfig(config, StringUtils.nvl(
-            config.getService().getTranscriptionModelProvider(), AiModelProvider.TENCENT.name()
-        ).toLowerCase());
-        return new HunYuanTranscriptionModelService(providerConfig.getCommons(), providerConfig.getTranscription());
-    }
-
     // ------------------------------------------------------------------------------
     // Embedding Service
     // ------------------------------------------------------------------------------
@@ -107,22 +96,13 @@ public class AiServiceAutoConfiguration {
         return new DashScopeImageModelService(providerConfig.getCommons(), providerConfig.getImage());
     }
 
-    @Bean
-    @ConditionalOnMissingBean
-    public HunYuanImageModelService hunYuanImageModelService(AiConfig config) {
-        ModelProviderConfig providerConfig = AiUtils.resolveModelProviderConfig(config, StringUtils.nvl(
-            config.getService().getImageModelProvider(), AiModelProvider.TENCENT.name()
-        ).toLowerCase());
-        return new HunYuanImageModelService(providerConfig.getCommons(), providerConfig.getImage());
-    }
-
     // ------------------------------------------------------------------------------
     // Rerank Service
     // ------------------------------------------------------------------------------
 
     @Bean
     @ConditionalOnMissingBean
-    @ConditionalOnClass(TextReRank.class)
+    @ConditionalOnClass(DashScopeClient.class)
     public DashScopeRerankModelService dashScopeRerankModelService(AiConfig config) {
         ModelProviderConfig providerConfig = AiUtils.resolveModelProviderConfig(config, StringUtils.nvl(
             config.getService().getRerankModelProvider(), AiModelProvider.ALIYUN.name()

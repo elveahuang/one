@@ -34,6 +34,7 @@ jobs:
                 run: |
                     ./gradlew :platform-services:app-server:test \
                         --tests "*AiVectorRetryBackoffTests*" \
+                        --tests "*AiDashScopeUtilsTests*" \
                         --tests "*ClientApiImplTests*" \
                         --tests "*OrganizationBuildTreeTests*"
                     ./gradlew :platform-commons:commons-webapp:test --tests "*MyBatisPlusUtilsSortTests*"

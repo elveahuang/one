@@ -9,11 +9,18 @@ import cc.wdev.platform.commons.ai.utils.AiDashScopeUtils;
 import cc.wdev.platform.commons.exception.ServiceException;
 import cc.wdev.platform.commons.utils.CollectionUtils;
 import cc.wdev.platform.commons.utils.GsonUtils;
-import com.alibaba.dashscope.audio.asr.transcription.*;
+import cc.wdev.platform.commons.utils.StringUtils;
+import com.alibaba.dashscope.DashScopeClient;
+import com.alibaba.dashscope.RequestOptions;
+import com.alibaba.dashscope.resources.jobs.Job;
+import com.alibaba.dashscope.resources.jobs.JobResult;
+import com.alibaba.dashscope.types.audio.AsrTranscribeParams;
 import com.google.gson.JsonObject;
+import jakarta.annotation.PreDestroy;
 import lombok.extern.slf4j.Slf4j;
 
 import java.util.List;
+import java.util.Map;
 
 import static cc.wdev.platform.commons.ai.utils.AiUtils.resolveTranscriptionModelConfig;
 
@@ -23,8 +30,11 @@ import static cc.wdev.platform.commons.ai.utils.AiUtils.resolveTranscriptionMode
 @Slf4j
 public class DashScopeTranscriptionModelService extends AbstractTranscriptionModelService {
 
+    private final DashScopeClient client;
+
     public DashScopeTranscriptionModelService(ModelCommonsConfig commonsConfig, ModelTranscriptionConfig modelConfig) {
         super(resolveTranscriptionModelConfig(commonsConfig, modelConfig));
+        this.client = AiDashScopeUtils.createClient(this.config);
     }
 
     /**
@@ -39,43 +49,54 @@ public class DashScopeTranscriptionModelService extends AbstractTranscriptionMod
      * @see TranscriptionModelService#call(SimpleTranscriptionRequest)
      */
     @Override
-    public SimpleTranscriptionResponse<TranscriptionResult, TranscriptionResult> call(SimpleTranscriptionRequest request) {
-        TranscriptionParam param = TranscriptionParam.builder()
-            .apiKey(this.config.getApiKey())
-            .model(this.config.getName())
-            .parameter("language_hints", new String[]{"zh", "en"})
-            .fileUrls(List.of(request.getFileUrl()))
-            .build();
-
-        SimpleTranscriptionResponse<TranscriptionResult, TranscriptionResult> response = new SimpleTranscriptionResponse<>();
+    public SimpleTranscriptionResponse<Job, Job> call(SimpleTranscriptionRequest request) {
+        SimpleTranscriptionResponse<Job, Job> response = new SimpleTranscriptionResponse<>();
         try {
-            Transcription transcription = new Transcription();
+            Job result;
+            if (StringUtils.isNotEmpty(request.getTaskId())) {
+                result = this.client.audio().asr().jobs().wait(request.getTaskId(), RequestOptions.NONE);
+            } else {
+                AsrTranscribeParams param = AsrTranscribeParams.builder()
+                    .model(this.config.getName())
+                    .fileUrls(List.of(request.getFileUrl()))
+                    .parameters(Map.of("language_hints", new String[]{"zh", "en"}))
+                    .build();
+                result = this.client.audio().asr().transcribe(param);
+            }
+            log.info("DashScope transcription finished, taskId={}, status={}",
+                result.getTaskId(), result.getTaskStatus());
+            if (!result.isSucceeded()) {
+                throw new ServiceException("DashScope transcription failed, taskId=" + result.getTaskId()
+                    + ", status=" + result.getTaskStatus() + ", output=" + result.getOutput(), null);
+            }
 
-            // 提交任务，获取请求任务信息
-            TranscriptionResult postResult = transcription.asyncCall(param);
-            log.info("postResult: {}", GsonUtils.toJson(postResult));
-
-            response.setPostResult(postResult);
-            response.setRequestId(postResult.getRequestId());
-            response.setTaskId(postResult.getTaskId());
-
-            // 阻塞等待任务完成并获取结果
-            TranscriptionResult fetchResult = transcription.wait(TranscriptionQueryParam.FromTranscriptionParam(param, postResult.getTaskId()));
-            log.info("fetchResult: {}", GsonUtils.toJson(fetchResult));
-
-            response.setTaskResult(fetchResult);
+            response.setPostResult(result);
+            response.setTaskResult(result);
+            response.setRequestId(result.getRequestId());
+            response.setTaskId(result.getTaskId());
 
             // 处理任务结果
-            List<TranscriptionTaskResult> results = fetchResult.getResults();
+            List<JobResult> results = result.getResults();
             if (CollectionUtils.isNotEmpty(results)) {
-                JsonObject jsonObject = GsonUtils.fromUrl(results.getFirst().getTranscriptionUrl());
-                SimpleTranscriptionResponse.Response content = AiDashScopeUtils.getTranscriptionResponse(jsonObject);
-                response.setResponse(content);
+                String transcriptionUrl = results.getFirst().getTranscriptionUrl();
+                if (StringUtils.isNotEmpty(transcriptionUrl)) {
+                    JsonObject jsonObject = GsonUtils.fromUrl(transcriptionUrl);
+                    SimpleTranscriptionResponse.Response content = AiDashScopeUtils.getTranscriptionResponse(jsonObject);
+                    response.setResponse(content);
+                }
             }
+        } catch (ServiceException e) {
+            throw e;
         } catch (Exception e) {
-            throw new ServiceException();
+            log.error("DashScope transcription failed, model={}", this.config.getName(), e);
+            throw new ServiceException(e.getMessage(), e);
         }
         return response;
+    }
+
+    @PreDestroy
+    public void close() {
+        this.client.close();
     }
 
 }

@@ -68,9 +68,9 @@ commonsTextVersion = "1.15.0"
 commonsLangVersion = "3.22.0"
 commonsCompressVersion = "1.28.0"
 commonsCollectionsVersion = "4.6.0"
-dashscopeSdkJavaVersion = "2.23.8"
+dashscopeSdkJavaVersion = "3.0.2"
 openaiJavaVersion = "4.119.0"
-anthropicJavaVersion = "3.23.0"
+anthropicJavaVersion = "3.25.0"
 ognlVersion = "3.4.18"
 
 [plugins]
@@ -311,8 +311,6 @@ dashscope-sdk-java = { module = "com.alibaba:dashscope-sdk-java", version.ref = 
 aliyun-sdk-oss = { module = "com.aliyun.oss:aliyun-sdk-oss", version = "3.18.5" }
 tencentcloud-sdk-java-common = { module = "com.tencentcloudapi:tencentcloud-sdk-java-common", version = "3.2.74" }
 tencentcloud-sdk-java-sms = { module = "com.tencentcloudapi:tencentcloud-sdk-java-sms", version = "3.2.72" }
-tencentcloud-sdk-java-hunyuan = { module = "com.tencentcloudapi:tencentcloud-sdk-java-hunyuan", version = "3.2.32" }
-tencentcloud-sdk-java-asr = { module = "com.tencentcloudapi:tencentcloud-sdk-java-asr", version = "3.2.73" }
 oapi-sdk = { module = "com.larksuite.oapi:oapi-sdk", version = "2.9.0" }
 openai-java = { module = "com.openai:openai-java", version.ref = "openaiJavaVersion" }
 anthropic-java = { module = "com.anthropic:anthropic-java", version.ref = "anthropicJavaVersion" }
@@ -447,7 +445,7 @@ http = ["okhttp", "okhttp-sse", "okhttp-jvm", "okhttp-logging-interceptor", "hc"
 json = ["jackson-core", "jackson-databind", "gson", "json"]
 fory = ["fory-core", "fory-format"]
 logging = ["logback-logstash-encoder", "logback-loki-appender", "logback-otel-encoder"]
-ai = ["openai-java", "anthropic-java", "dashscope-sdk-java", "tencentcloud-sdk-java-common", "tencentcloud-sdk-java-hunyuan", "tencentcloud-sdk-java-asr"]
+ai = ["openai-java", "anthropic-java", "dashscope-sdk-java"]
 webjars = ["webjars-core", "webjars-jquery", "webjars-bootstrap", "webjars-bootstrap-icons", "webjars-popper-js"]
 swagger = ["swagger-annotations", "swagger-models"]
 
